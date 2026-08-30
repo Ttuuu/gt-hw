@@ -1,0 +1,7 @@
+llm-gateway/.venv/
+llm-gateway/__pycache__/
+llm-gateway/*.pyc
+llm-gateway/*.db
+llm-gateway/.pytest_cache/
+llm-gateway/*.egg-info/
+llm-gateway/.env

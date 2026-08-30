@@ -1,0 +1,86 @@
+# LLM Gateway 配置示例
+# 启动方式: 参考 README.md
+# providers: 供应商连接信息（api_key 从环境变量读取）
+# models: 模型注册档案（模态 / 上下文 / 思考 / 能力 / 定价）
+# prompts: Prompt Bundle 注册（名称 + 语义化版本）
+
+providers:
+  deepseek:
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+  fake:
+    kind: fake          # 离线演示 / 测试用适配器，不需要真实密钥
+
+models:
+  - logical_model: demo-chat        # 离线演示模型（fake provider，无真实调用）
+    provider: fake
+    upstream_model: demo-chat
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 32000, max_output_tokens: 4096, recommended_headroom: 1024 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 1
+    price: { input: 0.0, output: 0.0 }
+
+  - logical_model: deepseek-chat
+    provider: deepseek
+    upstream_model: deepseek-chat
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 8192, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 10
+    price: { input: 0.001, output: 0.002 }
+
+  - logical_model: deepseek-reasoner
+    provider: deepseek
+    upstream_model: deepseek-reasoner
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 60000, max_output_tokens: 32768, recommended_headroom: 4096 }
+    thinking:
+      supported: true
+      controllable: true
+      default_enabled: true
+      budget_range: [1024, 8192]
+      reasoning_streaming: true
+    capabilities: [streaming]
+    priority: 5
+    price: { input: 0.0004, output: 0.0016, reasoning: 0.0008 }
+
+  - logical_model: gpt-4o-vision
+    provider: openai
+    upstream_model: gpt-4o
+    input_modalities: [text, image]
+    output_modalities: [text]
+    context: { max_input_tokens: 128000, max_output_tokens: 16384, recommended_headroom: 8192 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 8
+    price: { input: 0.005, output: 0.015 }
+
+prompts:
+  - name: kb-qa
+    version: 2.1.0
+    system_template: |
+      你是知识库问答助手。只依据下方 <data> 区域提供的资料回答，不臆测。
+      行为约束：信息不足时明确说明，不猜测。
+      <data>
+      {{context}}
+      </data>
+    input_schema:
+      type: object
+      properties:
+        instruction: { type: string, minLength: 1 }
+        context: { type: string }
+      required: [instruction, context]
+      additionalProperties: false
+    few_shot: []
+    output_schema: null
+    changelog: 初版
+    status: active

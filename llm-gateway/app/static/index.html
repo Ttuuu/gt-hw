@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Gateway 控制台</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">LLM Gateway <span class="sub">统一模型调用服务 · 前端控制台</span></div>
+  <div class="header-right">
+    <label>x-api-key（模拟多应用）
+      <select id="api-key-select"></select>
+    </label>
+    <span id="conn" class="conn">…</span>
+  </div>
+</header>
+<div id="banner" class="banner" style="display:none"></div>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="chat">💬 聊天演示</button>
+  <button class="tab" data-tab="prompts">📝 Prompt 模板</button>
+  <button class="tab" data-tab="scenes">🧪 场景演示</button>
+  <button class="tab" data-tab="usage">💰 用量计费</button>
+  <button class="tab" data-tab="logs">📜 网关日志</button>
+</nav>
+
+<main>
+  <!-- ============ 聊天 ============ -->
+  <section id="tab-chat" class="panel active">
+    <div class="grid2">
+      <div class="card">
+        <h3>请求配置</h3>
+        <label>逻辑模型
+          <select id="chat-model"></select>
+        </label>
+        <label>思考模式
+          <select id="chat-thinking">
+            <option value="auto">auto</option>
+            <option value="required">required</option>
+            <option value="forbidden">forbidden</option>
+          </select>
+        </label>
+        <label class="row"><input type="checkbox" id="chat-stream" checked> Streaming（SSE）</label>
+        <label class="row"><input type="checkbox" id="chat-structured"> Structured Output（JSON Schema 校验）</label>
+        <details id="schema-box" style="display:none">
+          <summary>JSON Schema</summary>
+          <textarea id="chat-schema" rows="10"></textarea>
+        </details>
+        <label>Prompt 模板
+          <select id="chat-prompt"><option value="">（不使用模板）</option></select>
+        </label>
+        <label>模板变量（JSON）
+          <textarea id="chat-vars" rows="3" placeholder='{"context":"资料A"}'></textarea>
+        </label>
+        <button id="btn-render" class="secondary">渲染模板预览</button>
+        <pre id="render-preview" class="preview"></pre>
+        <label>max_tokens <input type="number" id="chat-max" value="1024" min="1"></label>
+        <label class="row">图片上传
+          <input type="file" id="chat-image" accept="image/*">
+        </label>
+        <div id="image-preview"></div>
+      </div>
+
+      <div class="card">
+        <h3>提问</h3>
+        <textarea id="chat-input" rows="4" placeholder="输入问题，例如：1+1=？"></textarea>
+        <div class="actions">
+          <button id="btn-chat">🚀 发送</button>
+          <button id="btn-replay" class="secondary">↻ 重放上次请求</button>
+          <button id="btn-cancel" class="danger" style="display:none">⏹ 取消（Streaming）</button>
+        </div>
+        <h3>响应 <span id="chat-meta" class="meta"></span></h3>
+        <pre id="chat-output" class="output">（等待请求…）</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Prompt 模板 ============ -->
+  <section id="tab-prompts" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <h3>模板库（持久化 · 版本 · active）</h3>
+        <div id="prompt-list"></div>
+        <h3>新建模板</h3>
+        <label>名称 <input id="pt-name" value="pt-qa"></label>
+        <label>内容 <textarea id="pt-template" rows="3">你是问答助手。依据 {{doc}} 回答。</textarea></label>
+        <label>变量 Schema（JSON，可选）<textarea id="pt-schema" rows="5" placeholder='{"type":"object","properties":{"doc":{"type":"string"}},"required":["doc"]}'></textarea></label>
+        <button id="pt-create" class="secondary">创建版本</button>
+      </div>
+      <div class="card">
+        <h3 id="pt-detail-title">模板详情 / 预览</h3>
+        <pre id="pt-detail" class="output"></pre>
+        <label>渲染变量 <span id="pt-vars-form"></span></label>
+        <div class="actions">
+          <button id="pt-render" class="secondary">渲染预览</button>
+          <button id="pt-chat">用此模板调用</button>
+        </div>
+        <pre id="pt-preview" class="preview"></pre>
+        <pre id="pt-result" class="output"></pre>
+        <details class="curl-box"><summary>查看 curl</summary><pre id="pt-curl" class="curl"></pre><button class="copy" data-target="pt-curl">复制</button></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 场景演示 ============ -->
+  <section id="tab-scenes" class="panel">
+    <div class="card">
+      <h3>① Streaming 与取消</h3>
+      <p class="hint">默认用 <b>demo-slow</b>（慢速假模型，无需真实 key）逐字输出，有充足时间点取消；也可换 deepseek-reasoner 看真实慢推理。</p>
+      <label>模型 <select id="scene-stream-model"></select></label>
+      <button id="scene-stream">运行 Streaming</button>
+      <button id="scene-stream-cancel" class="danger" style="display:none">取消</button>
+      <pre id="scene-stream-out" class="output"></pre>
+      <details class="curl-box"><summary>查看 curl</summary><pre id="curl-1" class="curl"></pre><button class="copy" data-target="curl-1">复制</button></details>
+    </div>
+
+    <div class="card">
+      <h3>② Structured Output（双层保证 + 有界修复）</h3>
+      <p class="hint">请求带 JSON Schema → 返回后本地再校验；demo-chat 返回文本会触发失败路径（schema_validation_failed），真实模型合法输出为 ok / ok_after_repair。</p>
+      <button id="scene-structured">运行</button>
+      <pre id="scene-structured-out" class="output"></pre>
+      <details class="curl-box"><summary>查看 curl</summary><pre id="curl-2" class="curl"></pre><button class="copy" data-target="curl-2">复制</button></details>
+    </div>
+
+    <div class="card">
+      <h3>③ 模型路由与 Fallback</h3>
+      <p class="hint">能力路由：图像请求 → 视觉模型；thinking:required → 推理模型；pinned 锁定 → 报错不重路由。requested vs resolved 双保留。</p>
+      <button id="scene-route-image">图像 → 视觉模型</button>
+      <button id="scene-route-thinking">thinking → 推理模型</button>
+      <button id="scene-route-pinned">pinned 锁定（报错）</button>
+      <pre id="scene-route-out" class="output"></pre>
+      <details class="curl-box"><summary>查看 curl</summary><pre id="curl-3" class="curl"></pre><button class="copy" data-target="curl-3">复制</button></details>
+    </div>
+
+    <div class="card">
+      <h3>④ Prompt Bundle（持久化 + 版本 + 渲染）</h3>
+      <p class="hint">创建 Prompt（自动递增版本）→ 渲染预览 → 用 prompt_ref 调用，Trace 记录版本与 hash。完整模板管理见「Prompt 模板」页签。</p>
+      <label>模板名称 <input id="scene-prompt-name" value="scene-qa"></label>
+      <label>模板内容 <textarea id="scene-prompt-tpl" rows="3">你是问答助手。依据 {{doc}} 回答。</textarea></label>
+      <label>渲染变量（JSON）<input id="scene-prompt-vars" value='{"doc":"用户手册"}'></label>
+      <button id="scene-prompt-create">创建并渲染</button>
+      <button id="scene-prompt-chat">用该模板调用</button>
+      <pre id="scene-prompt-out" class="output"></pre>
+      <details class="curl-box"><summary>查看 curl</summary><pre id="curl-4" class="curl"></pre><button class="copy" data-target="curl-4">复制</button></details>
+    </div>
+
+    <div class="card">
+      <h3>⑤ 资源治理与观测闭环</h3>
+      <p class="hint">跑一组混合请求 → 查看 Trace 调用链、用量聚合、健康探测；限流 429 带 Retry-After，响应带 X-Request-ID。</p>
+      <button id="scene-obs-run">运行一组请求</button>
+      <button id="scene-obs-health">健康探测 demo-chat</button>
+      <pre id="scene-obs-out" class="output"></pre>
+      <details class="curl-box"><summary>查看 curl</summary><pre id="curl-5" class="curl"></pre><button class="copy" data-target="curl-5">复制</button></details>
+    </div>
+  </section>
+
+  <!-- ============ 用量计费 ============ -->
+  <section id="tab-usage" class="panel">
+    <div class="actions">
+      <button id="btn-usage-refresh">刷新</button>
+      <span class="hint">数据来自 SQLite 用量记账（按调用方指纹 / 按上游渠道+模型聚合）</span>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>按 x-api-key（调用方）</h3><div id="usage-client"></div></div>
+      <div class="card"><h3>按上游渠道 + 模型</h3><div id="usage-channel"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 网关日志 ============ -->
+  <section id="tab-logs" class="panel">
+    <div class="actions">
+      <button id="btn-logs-refresh">刷新</button>
+      <span class="hint">每条请求：调用方 / 时间 / 模型 / 渠道 / 降级 / 延迟 / 成本 / 状态</span>
+    </div>
+    <div id="logs-table"></div>
+  </section>
+</main>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>
