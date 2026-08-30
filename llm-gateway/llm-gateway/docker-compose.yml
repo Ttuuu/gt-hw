@@ -1,0 +1,24 @@
+services:
+  gateway:
+    build:
+      context: .
+      # 国内网络构建加速：默认 Dockerfile 已用清华 PyPI 镜像；如失败可切回官方源
+      args:
+        PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_GATEWAY_SQLITE_PATH: /data/gateway.db
+      LLM_GATEWAY_API_KEYS: '["dev-key","app-a","app-b"]'
+      # 供应商密钥：从宿主机 .env / shell 环境注入容器（compose 会自动读取项目根 .env 做插值）
+      # 不配的密钥留空即可 —— 对应模型会因 adapter_unavailable 不可路由（路由报错就是没配这里）
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ZHIPU_API_KEY: ${ZHIPU_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # 容器内健康探测会打真实上游，测试环境可关：LLM_GATEWAY_HEALTH_PROBE_ENABLED: "false"
+    volumes:
+      - gateway-data:/data
+      - ./gateway.example.yaml:/app/gateway.example.yaml:ro
+
+volumes:
+  gateway-data:

@@ -1,0 +1,197 @@
+# LLM Gateway 配置示例
+# 启动方式: 参考 README.md（密钥放 .env，参考 .env.example）
+# providers: 供应商连接信息（kind 声明协议格式；api_key 从环境变量读取）
+# models: 模型注册档案（模态 / 上下文 / 思考 / 能力 / 定价 / 优先级）
+
+providers:
+  deepseek:
+    kind: openai                    # DeepSeek OpenAI 兼容端点
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+  deepseek-anthropic:
+    kind: anthropic                 # DeepSeek Anthropic 兼容端点（Anthropic Messages 格式）
+    base_url: https://api.deepseek.com/anthropic
+    api_key_env: DEEPSEEK_API_KEY   # 复用 DeepSeek 密钥
+  zhipu:
+    kind: openai                    # 智谱 GLM 通用端点（OpenAI 兼容）
+    base_url: https://open.bigmodel.cn/api/paas/v4/
+    api_key_env: ZHIPU_API_KEY
+  openai-responses:
+    kind: responses                 # OpenAI Responses API（作业选型：v4 pro → Responses）
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+  fake:
+    kind: fake          # 离线演示 / 测试用适配器，不需要真实密钥
+
+models:
+  # ============ 离线演示（fake，无需密钥） ============
+  - logical_model: demo-chat
+    provider: fake
+    upstream_model: demo-chat
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 32000, max_output_tokens: 4096, recommended_headroom: 1024 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 1                      # 仅离线演示，优先级最低
+    price: { input: 0.0, output: 0.0 }
+
+  # ============ 作业选型：DeepSeek v4 pro → OpenAI Responses API ============
+  # 需要 OPENAI_API_KEY（或支持 /v1/responses 的中转）；未配密钥时该模型 adapter_unavailable
+  - logical_model: deepseek-v4-pro
+    provider: openai-responses
+    upstream_model: deepseek-v4-pro
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 128000, max_output_tokens: 8192, recommended_headroom: 4096 }
+    thinking:
+      supported: true
+      controllable: true
+      default_enabled: false
+      budget_range: [1024, 8192]
+      reasoning_streaming: true
+    capabilities: [streaming, structured_output]
+    priority: 6
+    price: { input: 0.4, output: 1.6 }
+
+  # ============ 慢速演示模型（fake，Streaming 取消演示用） ============
+  - logical_model: demo-slow
+    provider: fake
+    upstream_model: demo-slow
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 32000, max_output_tokens: 4096, recommended_headroom: 1024 }
+    thinking: { supported: false }
+    capabilities: [streaming]
+    priority: 2
+    price: { input: 0.0, output: 0.0 }
+
+  # ============ 智谱 GLM（OpenAI 兼容，含免费模型） ============
+  - logical_model: glm-4-flash
+    provider: zhipu
+    upstream_model: glm-4-flash
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 128000, max_output_tokens: 4096, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 12                     # 免费 → 默认首选
+    price: { input: 0.0, output: 0.0, cached: 0.0 }   # 官方免费
+
+  - logical_model: glm-4-air
+    provider: zhipu
+    upstream_model: glm-4-air
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 128000, max_output_tokens: 4096, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 11                     # 便宜 → 次选
+    price: { input: 0.14, output: 0.28, cached: 0.0 }   # ≈¥0.001/0.002 每 1k token
+
+  - logical_model: glm-4v-plus
+    provider: zhipu
+    upstream_model: glm-4v-plus
+    input_modalities: [text, image]  # 视觉模型
+    output_modalities: [text]
+    context: { max_input_tokens: 128000, max_output_tokens: 4096, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output]
+    priority: 9
+    price: { input: 1.4, output: 1.4, cached: 0.0 }   # ≈¥0.01 每 1k token（约值）
+
+  # ============ DeepSeek（OpenAI 兼容端点，便宜） ============
+  - logical_model: deepseek-chat
+    provider: deepseek
+    upstream_model: deepseek-chat
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 8192, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 10
+    price: { input: 0.27, output: 1.10, cached: 0.07 }   # $/1M token（缓存输入 0.07）
+
+  - logical_model: deepseek-reasoner
+    provider: deepseek
+    upstream_model: deepseek-reasoner
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 32768, recommended_headroom: 4096 }
+    thinking:
+      supported: true
+      controllable: true
+      default_enabled: true
+      budget_range: [1024, 8192]
+      reasoning_streaming: true
+    capabilities: [streaming]
+    priority: 6
+    price: { input: 0.55, output: 2.19, cached: 0.14, reasoning: 2.19 }   # 推理 token 按输出计
+
+  # ============ DeepSeek（Anthropic 兼容端点，同模型双通道备用） ============
+  # 与上面 OpenAI 通道同底层模型：Anthropic 格式客户端可接入，也可作为通道冗余
+  - logical_model: deepseek-chat-anthropic
+    provider: deepseek-anthropic
+    upstream_model: deepseek-chat
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 8192, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 7                      # 低于 OpenAI 通道 → 默认走 deepseek-chat
+    price: { input: 0.27, output: 1.10 }
+
+  - logical_model: deepseek-reasoner-anthropic
+    provider: deepseek-anthropic
+    upstream_model: deepseek-reasoner
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 32768, recommended_headroom: 4096 }
+    thinking:
+      supported: true
+      controllable: true
+      default_enabled: true
+      budget_range: [1024, 8192]
+      reasoning_streaming: true
+    capabilities: [streaming]
+    priority: 5
+    price: { input: 0.55, output: 2.19, reasoning: 2.19 }
+
+  # ============ 多路由示例：一逻辑模型多渠道（类 new-api）+ 加权轮询 ============
+  - logical_model: smart-chat
+    strategy: weighted_round_robin
+    routes:
+      - provider: zhipu
+        upstream_model: glm-4-flash
+        weight: 3
+      - provider: deepseek
+        upstream_model: deepseek-chat
+        weight: 1
+    input_modalities: [text]
+    output_modalities: [text]
+    context: { max_input_tokens: 64000, max_output_tokens: 8192, recommended_headroom: 4096 }
+    thinking: { supported: false }
+    capabilities: [streaming, structured_output, tool_calling]
+    priority: 8
+    price: { input: 0.1, output: 0.4, cached: 0.0 }   # 混合通道的约值
+
+prompts:
+  - name: kb-qa
+    version: 2.1.0
+    system_template: |
+      你是知识库问答助手。只依据下方 <data> 区域提供的资料回答，不臆测。
+      行为约束：信息不足时明确说明，不猜测。
+      <data>
+      {{context}}
+      </data>
+    input_schema:
+      type: object
+      properties:
+        instruction: { type: string, minLength: 1 }
+        context: { type: string }
+      required: [instruction, context]
+      additionalProperties: false
+    few_shot: []
+    output_schema: null
+    changelog: 初版
+    status: active
