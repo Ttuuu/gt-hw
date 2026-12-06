@@ -1,0 +1,8 @@
+{
+  "instruction": "修复 session-policy.ts 的会话过期判断，只修改该文件。",
+  "logs": ["baseline: 7 tests, 4 pass, 3 fail"],
+  "actual_errors": ["AssertionError: false !== true"],
+  "reproduction_steps": ["npm test --"],
+  "write_policy": "approval",
+  "allowed_write": ["src/auth/session-policy.ts"]
+}

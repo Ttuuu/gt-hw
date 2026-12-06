@@ -40,6 +40,11 @@ class Gate:
         step: int,
     ) -> GateDecision:
         call_fingerprint = fingerprint(tool.name, arguments)
+        if tool.repeatable:
+            call_fingerprint = fingerprint(
+                tool.name,
+                {"arguments": arguments, "workspace_version": state.workspace_version},
+            )
         if not isinstance(arguments, dict):
             return self._deny(state, tool, tool_call_id, call_fingerprint, step, "INVALID_ARGUMENT", "arguments must be an object")
 
@@ -68,8 +73,8 @@ class Gate:
         if state.attempt_counts.get(call_fingerprint, 0) >= 2:
             return self._deny(state, tool, tool_call_id, call_fingerprint, step, "DUPLICATE_CALL", "same call was already attempted twice")
 
-        is_mutating = tool.mutating or tool.name in self.task.approval_tools
-        requires_approval = tool.requires_approval or tool.name in self.task.approval_tools
+        is_mutating = tool.mutating
+        requires_approval = self.task.approval_required and (tool.requires_approval or tool.name in self.task.approval_tools)
         if is_mutating and call_fingerprint in state.successful_fingerprints:
             return self._deny(
                 state,

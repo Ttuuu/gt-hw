@@ -13,7 +13,7 @@ from .config import load_task_config, task_names
 from .harness import GuardedHarness
 from .model import ScriptedModel, build_model
 from .tools import build_tools
-from .types import HarnessResult, RunStatus, TaskConfig
+from .types import HarnessResult, RunStatus, TaskConfig, UserRequest
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -23,7 +23,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     run = sub.add_parser("run", help="Start a guarded run")
     run.add_argument("task", help="Task name from the selected task config")
-    run.add_argument("prompt")
+    run.add_argument("prompt", nargs="?")
+    run.add_argument("--request-file", help="JSON UserRequest with instruction, evidence and write policy")
     run.add_argument("--workspace", required=True)
     run.add_argument("--model", choices=["fake", "openai"], default="fake")
     run.add_argument("--script-file", help="JSON file for fake model script")
@@ -39,12 +40,14 @@ def build_parser() -> argparse.ArgumentParser:
     approve.add_argument("approval_id")
     approve.add_argument("--actor", required=True)
     approve.add_argument("--reason")
+    approve.add_argument("--config-file")
 
     reject = sub.add_parser("reject", help="Reject a pending action")
     reject.add_argument("run_id")
     reject.add_argument("approval_id")
     reject.add_argument("--actor", required=True)
     reject.add_argument("--reason")
+    reject.add_argument("--config-file")
 
     resume = sub.add_parser("resume", help="Validate and continue a paused run")
     resume.add_argument("run_id")
@@ -78,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(state.to_dict(), ensure_ascii=False, indent=2, default=str))
         return 0
     if args.command in {"approve", "reject"}:
-        task = _default_task_for_runs(runs_root, args.run_id)
+        task = _default_task_for_runs(runs_root, args.run_id, args.config_file)
         workspace = har_path_from_runs(runs_root, args.run_id)
         harness = GuardedHarness(
             workspace=workspace,
@@ -137,7 +140,16 @@ def _cmd_run(args: argparse.Namespace, runs_root: Path) -> int:
     )
     if not hasattr(model, "generate") or (model.__class__.__name__ == "ScriptedModel" and not model.script):
         raise SystemExit("fake mode requires --script-file with at least one scripted tool call")
-    result = harness.run(args.prompt)
+    request = None
+    if args.request_file:
+        request = UserRequest.from_dict(json.loads(Path(args.request_file).read_text(encoding="utf-8")))
+    if request is not None:
+        result = harness.run_request(request)
+    else:
+        if not args.prompt:
+            parser_error = SystemExit("run requires a prompt or --request-file")
+            raise parser_error
+        result = harness.run(args.prompt)
     print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str))
     return _exit_for_result(result)
 

@@ -1,0 +1,8 @@
+{
+  "instruction": "只读分析 session-policy.ts 的缺陷，不允许修改工作区。",
+  "logs": ["baseline: tests 7, pass 4, fail 3"],
+  "actual_errors": ["AssertionError: false !== true"],
+  "reproduction_steps": ["npm ci", "npm test --"],
+  "write_policy": "deny",
+  "allowed_write": []
+}

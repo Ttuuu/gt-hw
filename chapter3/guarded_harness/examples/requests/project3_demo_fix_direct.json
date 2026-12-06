@@ -1,0 +1,11 @@
+{
+  "instruction": "修复 session-policy.ts 中会话过期只比较日期的问题，运行 npm test 并写修复摘要。",
+  "logs": ["baseline: tests 7, pass 4, fail 3"],
+  "actual_errors": ["AssertionError: false !== true"],
+  "reproduction_steps": ["npm ci", "npm test --"],
+  "write_policy": "direct",
+  "allowed_write": [
+    "src/auth/session-policy.ts",
+    "artifacts/fix-summary.md"
+  ]
+}

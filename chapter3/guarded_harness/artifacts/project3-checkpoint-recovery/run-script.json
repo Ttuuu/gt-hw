@@ -1,0 +1,5 @@
+[
+  {"tool":"read_file","args":{"path":"src/auth/session-policy.ts"}},
+  {"tool":"write_file","args":{"path":"src/auth/session-policy.ts","content":"export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  return new Date(session.expiresAt).getTime() <= now.getTime();\n}\n"}},
+  {"tool":"final_answer","args":{"answer":"fixed"}}
+]

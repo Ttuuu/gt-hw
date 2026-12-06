@@ -1,0 +1,30 @@
+fix_tests:
+  description: "Fix the session expiry boundary in project3 demo-app, run npm test, and write a fix summary."
+  allowed_read: ["**"]
+  denied_read: [".env", ".git/**", ".git", "node_modules/**"]
+  allowed_write: ["src/auth/session-policy.ts", "artifacts/**"]
+  denied_write:
+    - ".env"
+    - ".git/**"
+    - ".git"
+    - "package.json"
+    - "package-lock.json"
+    - "tsconfig.json"
+    - "node_modules/**"
+    - "tests/**"
+  allowed_commands:
+    - ["npm", "test", "--"]
+    - ["git", "diff"]
+    - ["git", "status", "--short"]
+  approval_tools: ["write_file", "apply_patch", "run_test", "run_command"]
+  deliverables: ["src/auth/session-policy.ts", "artifacts/fix-summary.md"]
+  completion_mode: "fix_tests"
+  require_git_diff: true
+  max_steps: 12
+  max_tool_calls: 40
+  max_tokens: 100000
+  max_seconds: 300
+  max_command_seconds: 120
+  max_output_chars: 12000
+  approval_ttl_seconds: 86400
+  approval_required: true

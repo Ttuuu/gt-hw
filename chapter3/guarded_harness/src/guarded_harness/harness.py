@@ -14,6 +14,7 @@ from smolagents.monitoring import Timing
 from .audit import AuditLog
 from .checkpoint import CheckpointStore
 from .completion import CompletionGate
+from .config import apply_user_request
 from .gate import Gate
 from .model import build_model
 from .sandbox import Sandbox, SandboxViolation
@@ -29,6 +30,7 @@ from .types import (
     StopReason,
     TaskConfig,
     ToolOutcome,
+    UserRequest,
 )
 
 
@@ -336,19 +338,39 @@ class GuardedHarness:
         self.approvals = ApprovalStore(self.runs_root)
         self.run_id = run_id
 
-    def run(self, task: str) -> HarnessResult:
+    def run(self, task: str, request: UserRequest | None = None) -> HarnessResult:
+        effective_task = apply_user_request(self.task_config, request) if request is not None else self.task_config
+        prompt = request.render_prompt() if request is not None else task
         budget = Budget(
-            max_steps=self.task_config.max_steps,
-            max_tool_calls=self.task_config.max_tool_calls,
-            max_tokens=self.task_config.max_tokens,
-            max_seconds=self.task_config.max_seconds,
+            max_steps=effective_task.max_steps,
+            max_tool_calls=effective_task.max_tool_calls,
+            max_tokens=effective_task.max_tokens,
+            max_seconds=effective_task.max_seconds,
         )
-        state = self.store.create_run(self.task_config.name, task, self.workspace, budget, run_id=self.run_id)
+        state = self.store.create_run(
+            effective_task.name,
+            prompt,
+            self.workspace,
+            budget,
+            run_id=self.run_id,
+            task_config=effective_task.to_dict(),
+            user_request=request.to_dict() if request is not None else {},
+        )
         self.run_id = state.run_id
         with run_lock(self.store.run_dir(state.run_id)):
             audit = AuditLog(self.store.run_dir(state.run_id) / "audit.jsonl")
-            audit.append("run_started", run_id=state.run_id, task_name=state.task_name, workspace=state.workspace)
+            audit.append(
+                "run_started",
+                run_id=state.run_id,
+                task_name=state.task_name,
+                workspace=state.workspace,
+                write_policy=request.write_policy if request is not None else "task_config",
+                allowed_write=list(effective_task.allowed_write),
+            )
             return self._drive(state, audit)
+
+    def run_request(self, request: UserRequest) -> HarnessResult:
+        return self.run(request.instruction, request=request)
 
     def resume(self, run_id: str | None = None) -> HarnessResult:
         run_id = run_id or self.run_id
@@ -481,12 +503,13 @@ class GuardedHarness:
         return self._stop(state, StopReason.MAX_STEPS, audit)
 
     def _build_agent(self, state: RunState, audit: AuditLog) -> GuardedToolCallingAgent:
-        sandbox = Sandbox(state.workspace, self.task_config)
+        effective_task = TaskConfig.from_dict(state.task_config) if state.task_config else self.task_config
+        sandbox = Sandbox(state.workspace, effective_task)
         bind_tools(self.tools, sandbox)
         checkpoints = CheckpointStore(self.store.run_dir(state.run_id))
         gate = Gate(
             sandbox=sandbox,
-            task=self.task_config,
+            task=effective_task,
             store=self.store,
             approvals=self.approvals,
             audit=audit,
@@ -496,7 +519,7 @@ class GuardedHarness:
         agent = GuardedToolCallingAgent(
             tools=self.tools,
             model=model,
-            task=self.task_config,
+            task=effective_task,
             state=state,
             store=self.store,
             approvals=self.approvals,

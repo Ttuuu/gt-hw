@@ -1,7 +1,7 @@
 """Guarded Coding Harness built on top of smolagents."""
 
 from .harness import GuardedHarness
-from .types import GateDecision, GateDecisionType, HarnessResult, RunStatus, StopReason, TaskConfig
+from .types import GateDecision, GateDecisionType, HarnessResult, RunStatus, StopReason, TaskConfig, UserRequest
 
 __all__ = [
     "GateDecision",
@@ -11,4 +11,5 @@ __all__ = [
     "RunStatus",
     "StopReason",
     "TaskConfig",
+    "UserRequest",
 ]

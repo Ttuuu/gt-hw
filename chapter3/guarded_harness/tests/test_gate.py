@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -111,3 +112,32 @@ def test_gate_requires_approval_for_write_and_rejects_replay_after_success(setup
     replay = gate.evaluate(state, write_tool, args, tool_call_id="call-2", step=1)
     assert replay.decision is GateDecisionType.DENY
     assert replay.error_code == "ALREADY_APPLIED"
+
+
+def test_repeatable_verification_call_can_run_after_workspace_changes(setup):
+    state, task, store, sandbox, approvals, audit, _, _, _ = setup
+    gate = Gate(
+        sandbox=sandbox,
+        task=replace(task, approval_tools=frozenset(), approval_required=False),
+        store=store,
+        approvals=approvals,
+        audit=audit,
+    )
+    tool = HarnessTool(
+        name="run_test",
+        description="run tests",
+        input_schema={"type": "object", "properties": {}, "additionalProperties": False},
+        handler=lambda: {"ok": True},
+        mutating=False,
+        requires_approval=False,
+        repeatable=True,
+    )
+
+    first = gate.evaluate(state, tool, {}, tool_call_id="test-1", step=1)
+    assert first.decision is GateDecisionType.ALLOW
+    store.record_call_started(state, first.fingerprint, "test-1")
+    store.record_call_finished(state, first.fingerprint, "test-1", {"ok": True})
+
+    state.workspace_version = "changed-workspace-version"
+    second = gate.evaluate(state, tool, {}, tool_call_id="test-2", step=2)
+    assert second.decision is GateDecisionType.ALLOW

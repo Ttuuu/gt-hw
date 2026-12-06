@@ -1,0 +1,20 @@
+{
+  "actor": "recovery-tester",
+  "approval_id": "appr-8533dda683db",
+  "args_hash": "b38cea6f57697c6f054d774c1ee8f6f07f65e345dded86bf7ef49f32eede2347",
+  "arguments": {
+    "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  return new Date(session.expiresAt).getTime() <= now.getTime();\n}\n",
+    "path": "src/auth/session-policy.ts"
+  },
+  "created_at": "2026-12-06T04:06:03.438380+00:00",
+  "decided_at": "2026-12-06T04:06:03.779538+00:00",
+  "expires_at": "2026-12-07T04:06:03.438380+00:00",
+  "fingerprint": "cbda869b00fc80fd5fed87029debad8368242a97d3c8e0efaa142bd597e75d56",
+  "reason": null,
+  "run_id": "run-f151eff768c1",
+  "status": "approved",
+  "step": 2,
+  "tool_call_id": "call-2",
+  "tool_name": "write_file",
+  "workspace_version": "bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab"
+}

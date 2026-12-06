@@ -10,7 +10,7 @@
 ## Test Result
 
 ```text
-.........s............                                                   [100%]
+..........s.................                                                   [100%]
 ```
 
 The `s` is `test_real_model.py::test_openai_compatible_model_can_be_constructed`, skipped because no

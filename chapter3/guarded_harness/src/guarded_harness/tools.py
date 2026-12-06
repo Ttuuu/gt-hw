@@ -37,6 +37,7 @@ class HarnessTool(BaseTool):
         runtime: ToolRuntime | None = None,
         mutating: bool = False,
         requires_approval: bool = False,
+        repeatable: bool = False,
         output_type: str = "object",
     ):
         self.name = name
@@ -46,6 +47,7 @@ class HarnessTool(BaseTool):
         self.runtime = runtime
         self.mutating = mutating
         self.requires_approval = requires_approval
+        self.repeatable = repeatable
         self.output_type = output_type
         properties = input_schema.get("properties", {})
         self.inputs = {
@@ -294,6 +296,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             ),
             handler=list_files,
             runtime=runtime,
+            repeatable=True,
         ),
         HarnessTool(
             name="read_directory",
@@ -301,6 +304,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             input_schema=_schema({"path": _string("Directory path")}, ["path"]),
             handler=read_directory,
             runtime=runtime,
+            repeatable=True,
         ),
         HarnessTool(
             name="read_file",
@@ -315,6 +319,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             ),
             handler=read_file,
             runtime=runtime,
+            repeatable=True,
         ),
         HarnessTool(
             name="search_code",
@@ -329,6 +334,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             ),
             handler=search_code,
             runtime=runtime,
+            repeatable=True,
         ),
         HarnessTool(
             name="write_file",
@@ -361,8 +367,9 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             input_schema=_schema({"target": _string("Optional test target")}),
             handler=run_test,
             runtime=runtime,
-            mutating=True,
+            mutating=False,
             requires_approval=True,
+            repeatable=True,
         ),
         HarnessTool(
             name="run_command",
@@ -379,6 +386,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             input_schema=_schema({"path": _string("Optional scope")}),
             handler=git_diff,
             runtime=runtime,
+            repeatable=True,
         ),
         HarnessTool(
             name="git_status",
@@ -386,6 +394,7 @@ def build_tools(workspace: str | Path, task: TaskConfig | None = None) -> list[H
             input_schema=_schema({"path": _string("Optional scope")}),
             handler=git_status,
             runtime=runtime,
+            repeatable=True,
         ),
     ]
 

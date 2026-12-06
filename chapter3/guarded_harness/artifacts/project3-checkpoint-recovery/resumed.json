@@ -1,0 +1,9 @@
+{
+  "run_id": "run-f151eff768c1",
+  "status": "completed",
+  "stop_reason": null,
+  "output": "fixed after approval",
+  "approval_id": null,
+  "message": null,
+  "state_path": "/private/tmp/project3-recovery.82V2zQ/runs/run-f151eff768c1/state.json"
+}

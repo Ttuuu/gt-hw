@@ -58,6 +58,84 @@ class TaskConfig:
     max_command_seconds: float = 30.0
     max_output_chars: int = 12_000
     approval_ttl_seconds: int = 86_400
+    approval_required: bool = True
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        data["allowed_read"] = list(self.allowed_read)
+        data["allowed_write"] = list(self.allowed_write)
+        data["denied_read"] = list(self.denied_read)
+        data["denied_write"] = list(self.denied_write)
+        data["allowed_commands"] = [list(command) for command in self.allowed_commands]
+        data["approval_tools"] = sorted(self.approval_tools)
+        data["deliverables"] = list(self.deliverables)
+        return data
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "TaskConfig":
+        data = dict(data)
+        data["allowed_read"] = tuple(data.get("allowed_read", ("**",)))
+        data["allowed_write"] = tuple(data.get("allowed_write", ("**",)))
+        data["denied_read"] = tuple(data.get("denied_read", ()))
+        data["denied_write"] = tuple(data.get("denied_write", ()))
+        data["allowed_commands"] = tuple(tuple(command) for command in data.get("allowed_commands", ()))
+        data["approval_tools"] = frozenset(data.get("approval_tools", ()))
+        data["deliverables"] = tuple(data.get("deliverables", ()))
+        allowed = {field_name for field_name in cls.__dataclass_fields__}
+        return cls(**{key: value for key, value in data.items() if key in allowed})
+
+
+@dataclass(slots=True)
+class UserRequest:
+    instruction: str
+    logs: tuple[str, ...] = ()
+    actual_errors: tuple[str, ...] = ()
+    reproduction_steps: tuple[str, ...] = ()
+    write_policy: str = "approval"
+    allowed_write: tuple[str, ...] = ()
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.write_policy not in {"deny", "approval", "direct"}:
+            raise ValueError("write_policy must be deny, approval or direct")
+        if not self.instruction.strip():
+            raise ValueError("instruction must not be empty")
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        data["logs"] = list(self.logs)
+        data["actual_errors"] = list(self.actual_errors)
+        data["reproduction_steps"] = list(self.reproduction_steps)
+        data["allowed_write"] = list(self.allowed_write)
+        return data
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "UserRequest":
+        data = dict(data)
+        data["logs"] = tuple(data.get("logs", ()))
+        data["actual_errors"] = tuple(data.get("actual_errors", ()))
+        data["reproduction_steps"] = tuple(data.get("reproduction_steps", ()))
+        data["allowed_write"] = tuple(data.get("allowed_write", ()))
+        return cls(**data)
+
+    def render_prompt(self) -> str:
+        def bullets(values: tuple[str, ...]) -> str:
+            return "\n".join(f"- {value}" for value in values) if values else "- (not provided)"
+
+        return (
+            "用户任务：\n"
+            f"{self.instruction.strip()}\n\n"
+            "运行日志：\n"
+            f"{bullets(self.logs)}\n\n"
+            "实际报错：\n"
+            f"{bullets(self.actual_errors)}\n\n"
+            "复现步骤：\n"
+            f"{bullets(self.reproduction_steps)}\n\n"
+            "写入策略：\n"
+            f"- policy: {self.write_policy}\n"
+            f"- allowed_write: {list(self.allowed_write)}\n\n"
+            "必须先读取源码并用工具复现失败；没有证据时不要猜测修改位置。"
+        )
 
 
 @dataclass(slots=True)
@@ -158,6 +236,8 @@ class RunState:
     no_progress_streak: int = 0
     output: Any = None
     checks: dict[str, Any] = field(default_factory=dict)
+    task_config: dict[str, Any] = field(default_factory=dict)
+    user_request: dict[str, Any] = field(default_factory=dict)
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
 

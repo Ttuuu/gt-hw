@@ -1,0 +1,19 @@
+
+> bug-fix-demo@1.0.0 test
+> node --import tsx --test "tests/**/*.test.ts"
+
+✔ 登录成功后返回会话令牌 (0.396584ms)
+✔ 密码错误时登录失败 (0.236958ms)
+✔ 到期前仍然有效 (0.367833ms)
+✔ 到期时刻视为已过期 (0.061875ms)
+✔ 到期后立即失效 (0.102292ms)
+✔ 会话在过期时刻之后立即失效 (0.367875ms)
+✔ 会话在过期时刻之前仍然有效 (0.058917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.944041

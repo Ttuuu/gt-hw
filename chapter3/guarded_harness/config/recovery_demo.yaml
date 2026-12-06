@@ -1,0 +1,19 @@
+recovery_fix:
+  description: "Minimal approval/resume demonstration against project3 demo-app."
+  allowed_read: ["**"]
+  denied_read: [".env", ".git/**", ".git"]
+  allowed_write: ["src/auth/session-policy.ts"]
+  denied_write: [".env", ".git/**", ".git", "tests/**"]
+  allowed_commands: []
+  approval_tools: ["write_file", "apply_patch"]
+  deliverables: []
+  completion_mode: "none"
+  require_git_diff: false
+  max_steps: 5
+  max_tool_calls: 10
+  max_tokens: 20000
+  max_seconds: 120
+  max_command_seconds: 30
+  max_output_chars: 8000
+  approval_ttl_seconds: 86400
+  approval_required: true

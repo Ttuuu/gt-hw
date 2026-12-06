@@ -28,7 +28,7 @@ def fingerprint(tool_name: str, arguments: dict[str, Any]) -> str:
 def workspace_version(workspace: str | Path) -> str:
     root = Path(workspace).resolve()
     digest = hashlib.sha256()
-    ignored = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "artifacts"}
+    ignored = {".git", "node_modules", "dist", "build", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "artifacts"}
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
         if any(part in ignored for part in relative.parts):
@@ -75,6 +75,8 @@ class StateStore:
         budget: Budget,
         *,
         run_id: str | None = None,
+        task_config: dict[str, Any] | None = None,
+        user_request: dict[str, Any] | None = None,
     ) -> RunState:
         run_id = run_id or f"run-{uuid.uuid4().hex[:12]}"
         workspace_path = Path(workspace).resolve()
@@ -86,6 +88,8 @@ class StateStore:
             status=RunStatus.RUNNING,
             budget=budget,
             workspace_version=workspace_version(workspace_path),
+            task_config=task_config or {},
+            user_request=user_request or {},
         )
         self.run_dir(run_id).mkdir(parents=True, exist_ok=True)
         self.run_dir(run_id, "checkpoints").mkdir(exist_ok=True)

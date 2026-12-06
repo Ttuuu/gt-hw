@@ -1,0 +1,9 @@
+{
+  "run_id": "run-f151eff768c1",
+  "status": "waiting_approval",
+  "stop_reason": null,
+  "output": null,
+  "approval_id": "appr-8533dda683db",
+  "message": "waiting for approval",
+  "state_path": "/private/tmp/project3-recovery.82V2zQ/runs/run-f151eff768c1/state.json"
+}
