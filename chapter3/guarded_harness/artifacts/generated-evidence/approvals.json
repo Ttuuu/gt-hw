@@ -1,0 +1,76 @@
+[
+  {
+    "actor": "evidence-generator",
+    "approval_id": "appr-23329930aa71",
+    "args_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "arguments": {},
+    "created_at": "2026-12-06T04:15:02.555853+00:00",
+    "expires_at": "2026-12-07T04:15:02.555853+00:00",
+    "fingerprint": "3471b231fbf24514561662ed048fee98dc5785e19ece9562f7bb6fd7e3ea4b04",
+    "reason": null,
+    "run_id": "run-9fcb987f83aa",
+    "status": "approved",
+    "step": 1,
+    "tool_call_id": "call-1",
+    "tool_name": "run_test",
+    "workspace_version": "bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab",
+    "decided_at": "2026-12-06T04:15:02.558432+00:00"
+  },
+  {
+    "actor": "evidence-generator",
+    "approval_id": "appr-b54fa074888b",
+    "args_hash": "b38cea6f57697c6f054d774c1ee8f6f07f65e345dded86bf7ef49f32eede2347",
+    "arguments": {
+      "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  return new Date(session.expiresAt).getTime() <= now.getTime();\n}\n",
+      "path": "src/auth/session-policy.ts"
+    },
+    "created_at": "2026-12-06T04:15:02.841965+00:00",
+    "expires_at": "2026-12-07T04:15:02.841965+00:00",
+    "fingerprint": "cbda869b00fc80fd5fed87029debad8368242a97d3c8e0efaa142bd597e75d56",
+    "reason": null,
+    "run_id": "run-9fcb987f83aa",
+    "status": "approved",
+    "step": 4,
+    "tool_call_id": "call-4",
+    "tool_name": "write_file",
+    "workspace_version": "bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab",
+    "decided_at": "2026-12-06T04:15:02.845588+00:00"
+  },
+  {
+    "actor": "evidence-generator",
+    "approval_id": "appr-9c0f984cb144",
+    "args_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "arguments": {},
+    "created_at": "2026-12-06T04:15:02.872185+00:00",
+    "expires_at": "2026-12-07T04:15:02.872185+00:00",
+    "fingerprint": "0aed526352aead301a432f827b886c4fdccbff48d0a58efdf8f22e5c0eb0562c",
+    "reason": null,
+    "run_id": "run-9fcb987f83aa",
+    "status": "approved",
+    "step": 5,
+    "tool_call_id": "call-5",
+    "tool_name": "run_test",
+    "workspace_version": "9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af",
+    "decided_at": "2026-12-06T04:15:02.876398+00:00"
+  },
+  {
+    "actor": "evidence-generator",
+    "approval_id": "appr-c1e2b2648168",
+    "args_hash": "fa3a036991e0e7ca334bf48e48456a161105b3e5630fbf69fc5b09b89db819e1",
+    "arguments": {
+      "content": "# Session Boundary Fix\n\n- Replaced date-only string comparison with full timestamp comparison.\n- Verification: `npm test --`.\n- Existing tests were not modified.\n",
+      "path": "artifacts/fix-summary.md"
+    },
+    "created_at": "2026-12-06T04:15:03.184862+00:00",
+    "expires_at": "2026-12-07T04:15:03.184862+00:00",
+    "fingerprint": "261e9c3e1d99ea6386bbd55ff6b9d2e4684b488d64ed708c2d32b91358fd41b6",
+    "reason": null,
+    "run_id": "run-9fcb987f83aa",
+    "status": "approved",
+    "step": 7,
+    "tool_call_id": "call-7",
+    "tool_name": "write_file",
+    "workspace_version": "9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af",
+    "decided_at": "2026-12-06T04:15:03.189280+00:00"
+  }
+]

@@ -8,13 +8,26 @@
 - Demo runner: `examples/run_project3_demo_app.py`
 - User request examples: `examples/requests/`
 
-## 2. pytest Result
+## 2. Canonical Script-Generated Evidence
+
+- Directory: `artifacts/generated-evidence/`
+- Summary: `artifacts/generated-evidence/summary.json`
+- Complete run: `artifacts/generated-evidence/run-record.md`
+- Audit: `artifacts/generated-evidence/audit-record.md`
+- Recovery: `artifacts/generated-evidence/recovery-record.md`
+- Script: `scripts/generate_project3_evidence.py`
+
+The script really executed baseline `npm test --`, the Harness tool loop, approvals, resume,
+post-fix `npm test --`, Checkpoint writes and audit writes. The deterministic fake model only
+controls which tool calls are proposed; all side effects and evidence are real.
+
+## 3. pytest Result
 
 - Actual output: `artifacts/test-results.txt`
 - Result: `..........s................. [100%]`
 - The skipped test is `test_real_model.py` without an API key.
 
-## 3. Complete Run
+## 4. Manual Complete Run
 
 - Record: `artifacts/project3-demo-complete-run/run-record.md`
 - State: `artifacts/project3-demo-complete-run/run/state.json`
@@ -24,13 +37,13 @@
 - Status: `completed`
 - Target: `project3/samples/2_bug_fix/demo-app`
 
-## 4. Audit Record
+## 5. Manual Audit Record
 
 - Summary: `artifacts/project3-demo-complete-run/audit-record.md`
 - JSONL: `artifacts/project3-demo-complete-run/audit-record.jsonl`
 - Original run audit: `artifacts/project3-demo-complete-run/run/audit.jsonl`
 
-## 5. Checkpoint Recovery Record
+## 6. Manual Checkpoint Recovery Record
 
 - Record: `artifacts/project3-checkpoint-recovery/recovery-record.md`
 - Run: `artifacts/project3-checkpoint-recovery/run/run-f151eff768c1/`

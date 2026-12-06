@@ -1,0 +1,11 @@
+{
+  "out_dir": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/generated-evidence",
+  "run_id": "run-9fcb987f83aa",
+  "status": "completed",
+  "model": "fake",
+  "baseline_exit": 1,
+  "post_fix_exit": 0,
+  "pauses": 4,
+  "audit_events": 48,
+  "checkpoints": 9
+}

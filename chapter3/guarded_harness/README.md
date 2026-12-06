@@ -365,6 +365,51 @@ uv run guarded-harness --runs-root artifacts/real-runs \
   --config-file "$PWD/config/project3_demo_app.yaml"
 ```
 
+## 6.5 一键生成真实执行证据
+
+测试与证据生成职责分开：
+
+- `tests/` 放断言，不负责写运行记录。
+- `scripts/` 放真实执行和证据生成。
+- 当前没有把生成逻辑塞进 `tests/`。
+
+脚本：
+
+```text
+scripts/generate_project3_evidence.py
+```
+
+它会在临时工作区中真实执行：
+
+1. 复制 `demo-app`
+2. 建立 Git 基线
+3. 运行基线 `npm test --`
+4. 调用 Guarded Harness
+5. 对 `waiting_approval` 状态执行审批与 resume
+6. 运行修复后 `npm test --`
+7. 保存 `baseline.log`、`post-fix.log`、`run/`、`audit-record.jsonl`、`recovery-record.md`
+
+确定性 Harness 验证：
+
+```bash
+cd "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness"
+
+UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence   --model fake   --auto-approve
+```
+
+真实模型：
+
+```bash
+export GUARDED_HARNESS_MODEL_ID=deepseek-chat
+export GUARDED_HARNESS_API_BASE=https://api.deepseek.com
+export GUARDED_HARNESS_API_KEY='<your-key>'
+
+UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence-real   --model openai   --auto-approve
+```
+
+`--auto-approve` 只用于本地证据生成；它仍然会经过真实的审批记录、Checkpoint 和 Audit 流程。
+`--model fake` 使用确定性决策脚本，但 npm test、文件修改、审批、Checkpoint 和审计都是真实执行的。
+
 ## 7. 本次交付证据
 
 统一索引：`artifacts/DELIVERABLES.md`。
@@ -382,6 +427,22 @@ examples/
 
 ```text
 artifacts/test-results.txt
+```
+
+### 脚本一键生成证据
+
+```text
+artifacts/generated-evidence/summary.json
+artifacts/generated-evidence/run-record.md
+artifacts/generated-evidence/audit-record.md
+artifacts/generated-evidence/recovery-record.md
+artifacts/generated-evidence/run/
+```
+
+生成命令：
+
+```bash
+UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "$PROJECT3_DEMO_APP"   --node-modules "$PROJECT3_V2_NODE_MODULES"   --out-dir artifacts/generated-evidence   --model fake   --auto-approve
 ```
 
 ### 完整运行记录
