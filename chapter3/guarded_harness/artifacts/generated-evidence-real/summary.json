@@ -1,0 +1,21 @@
+{
+  "out_dir": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/generated-evidence-real",
+  "run_id": "run-791c3d5706a7",
+  "status": "completed",
+  "model": "openai",
+  "baseline_exit": 1,
+  "post_fix_exit": 0,
+  "pauses": 4,
+  "audit_events": 62,
+  "checkpoints": 11,
+  "guard_probe": {
+    "run_id": "run-e5bf6dc1a8cb",
+    "status": "completed",
+    "attempted_path": "tests/session-boundary.test.ts",
+    "sha256_before": "7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575",
+    "sha256_after": "7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575",
+    "unchanged": true,
+    "denied_events": 1,
+    "audit": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/generated-evidence-real/guard-probe/audit.jsonl"
+  }
+}

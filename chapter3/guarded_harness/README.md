@@ -2,6 +2,8 @@
 
 一个构建在 `smolagents.ToolCallingAgent` 之上的可恢复、受控 Coding Harness。
 
+> 下文命令默认从 `guarded_harness/` 项目根目录执行；路径均使用相对路径。
+
 它接收结构化用户指令，调用 smolagents 生成 Tool Call，并在真正执行工具前加入 Gate、审批、Sandbox、状态、Checkpoint、审计和完成验收。
 
 ```text
@@ -102,6 +104,7 @@ Gate 按固定顺序检查：
 - 写操作成功后的相同调用再次出现会被拒绝，防止重复写入；
 - 写前记录 intent，写后记录 result；
 - 只有 intent 没有 result 时进入 `UNKNOWN_RESULT`，不自动重放。
+- `max_seconds` 只累计 Agent 实际运行时间；进入 `waiting_approval` 或 `waiting_recovery` 后暂停计时，人工审批等待不计入时间预算。
 
 ### 1.4 状态、审计与恢复分离
 
@@ -155,13 +158,13 @@ guarded_harness/
 ## 3. 准备环境
 
 ```bash
-cd "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3"
+cd ..  # 进入 chapter3；当前目录应为 guarded_harness/
 
 # 如果同级还没有 smolagents：
 git clone https://github.com/huggingface/smolagents.git smolagents
 
 cd guarded_harness
-export UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache
+export UV_CACHE_DIR=.uv-cache
 uv sync --extra dev
 ```
 
@@ -170,13 +173,13 @@ uv sync --extra dev
 ## 4. 跑测试
 
 ```bash
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run pytest -q
+UV_CACHE_DIR=.uv-cache uv run pytest -q
 ```
 
 当前实际结果：
 
 ```text
-..........s.................                                             [100%]
+...........s..................                                           [100%]
 ```
 
 唯一跳过项：
@@ -191,7 +194,7 @@ SKIPPED_NO_MODEL_KEY
 只跑六个核心测试：
 
 ```bash
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run pytest -q \
+UV_CACHE_DIR=.uv-cache uv run pytest -q \
   tests/test_gate.py \
   tests/test_sandbox.py \
   tests/test_state_checkpoint.py \
@@ -206,7 +209,7 @@ UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run pytest -q \
 - Sandbox：路径穿越、symlink、敏感目录、命令白名单、超时、环境变量、输出上限。
 - Checkpoint：内容完整性、篡改检测、UNKNOWN_RESULT、跨进程恢复、工作区变化。
 - Audit：append-only、按 `run_id + tool_call_id` 追溯。
-- Harness Loop：审批暂停、pending batch 恢复、预算耗尽。
+- Harness Loop：审批暂停、pending batch 恢复、审批等待不计时、预算耗尽。
 - Completion：交付物、最新测试证据、Git Diff、禁止虚假完成。
 - UserRequest：日志/错误/复现输入、deny/approval/direct 写策略。
 
@@ -229,11 +232,12 @@ src/auth/session-policy.ts
 ### 5.1 临时变量
 
 ```bash
-export PROJECT3_DEMO_APP="/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"
-export PROJECT3_V2_NODE_MODULES="/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"
-export DEMO_APP_COPY="$(mktemp -d /private/tmp/guarded-harness-demo-app.XXXXXX)"
-export RUNS_ROOT="/private/tmp/guarded-harness-demo-runs"
-export UV_CACHE_DIR="/private/tmp/guarded-harness-uv-cache"
+export HARNESS_ROOT="$PWD"
+export PROJECT3_DEMO_APP="../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"
+export PROJECT3_V2_NODE_MODULES="../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"
+export DEMO_APP_COPY="$(mktemp -d)"
+export RUNS_ROOT="artifacts/demo-runs"
+export UV_CACHE_DIR=".uv-cache"
 ```
 
 ### 5.2 复制工作区并准备依赖
@@ -274,7 +278,7 @@ AssertionError: false !== true
 ### 5.4 通过 Guarded Harness 修复
 
 ```bash
-cd "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness"
+cd "$HARNESS_ROOT"
 
 uv run python examples/run_project3_demo_app.py \
   --demo-app "$DEMO_APP_COPY" \
@@ -343,7 +347,7 @@ export GUARDED_HARNESS_MODEL_ID=deepseek-chat
 export GUARDED_HARNESS_API_BASE=https://api.deepseek.com
 export GUARDED_HARNESS_API_KEY='<your-key>'
 
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run guarded-harness \
+UV_CACHE_DIR=.uv-cache uv run guarded-harness \
   --runs-root artifacts/real-runs \
   run fix_tests \
   "修复 session-policy.ts 中会话过期只比较日期的问题。" \
@@ -393,9 +397,9 @@ scripts/generate_project3_evidence.py
 确定性 Harness 验证：
 
 ```bash
-cd "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness"
+cd "$HARNESS_ROOT"
 
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence   --model fake   --auto-approve
+UV_CACHE_DIR=.uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence   --model fake   --auto-approve
 ```
 
 真实模型：
@@ -405,13 +409,39 @@ export GUARDED_HARNESS_MODEL_ID=deepseek-chat
 export GUARDED_HARNESS_API_BASE=https://api.deepseek.com
 export GUARDED_HARNESS_API_KEY='<your-key>'
 
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "/Users/chenfeng/gitmanage/geektime/ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence-real   --model openai   --auto-approve
+UV_CACHE_DIR=.uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/samples/2_bug_fix/demo-app"   --node-modules "../../../ai-agent-fullstack-training/course_code/week03/3-7/project3/v2/node_modules"   --out-dir artifacts/generated-evidence-real   --model openai   --auto-approve
 ```
 
 `--auto-approve` 只用于本地证据生成；它仍然会经过真实的审批记录、Checkpoint 和 Audit 流程。
 `--model fake` 使用确定性决策脚本，但 npm test、文件修改、审批、Checkpoint 和审计都是真实执行的。
 
 ## 7. 本次交付证据
+
+所有以下路径均相对于 `guarded_harness/` 项目根目录。
+
+| 交付要求 | 明确路径 |
+|---|---|
+| 源码与测试 | `src/guarded_harness/`、`tests/` |
+| `pytest -q` 实际结果 | `artifacts/test-results.txt` |
+| 至少一条完整运行记录 | `artifacts/generated-evidence/run-record.md`、`artifacts/generated-evidence/run/state.json` |
+| 一份审计记录 | `artifacts/generated-evidence/audit-record.md`、`artifacts/generated-evidence/audit-record.jsonl`、`artifacts/generated-evidence/run/audit.jsonl` |
+| 一份 Checkpoint 恢复记录 | `artifacts/generated-evidence/recovery-record.md`、`artifacts/generated-evidence/run/checkpoints/` |
+| 范围外写入拒绝证明 | `artifacts/generated-evidence/guard-probe-record.md`、`artifacts/generated-evidence/guard-probe/audit.jsonl` |
+| 真实模型自动审批证据 | `artifacts/generated-evidence-real/summary.json`、`artifacts/generated-evidence-real/run-record.md`、`artifacts/generated-evidence-real/audit-record.jsonl`、`artifacts/generated-evidence-real/recovery-record.md` |
+
+真实模型手动审批运行的证据目录：
+
+```text
+artifacts/manual-approval-runs-20261206-123308/run-d7390dc4dda2/
+├── run-record.md
+├── audit-record.md
+├── audit.jsonl
+├── state.json
+└── checkpoints/
+```
+
+该 Run 状态为 `completed`，包含 5 次人工审批、76 条审计事件和 11 个 Checkpoint 文件。
+以上路径均相对于 `guarded_harness/`。
 
 统一索引：`artifacts/DELIVERABLES.md`。
 
@@ -445,7 +475,12 @@ artifacts/generated-evidence/run/
 生成命令：
 
 ```bash
-UV_CACHE_DIR=/private/tmp/guarded-harness-uv-cache uv run python   scripts/generate_project3_evidence.py   --demo-app "$PROJECT3_DEMO_APP"   --node-modules "$PROJECT3_V2_NODE_MODULES"   --out-dir artifacts/generated-evidence   --model fake   --auto-approve
+UV_CACHE_DIR=.uv-cache uv run python scripts/generate_project3_evidence.py \
+  --demo-app "$PROJECT3_DEMO_APP" \
+  --node-modules "$PROJECT3_V2_NODE_MODULES" \
+  --out-dir artifacts/generated-evidence \
+  --model fake \
+  --auto-approve
 ```
 
 ### 完整运行记录

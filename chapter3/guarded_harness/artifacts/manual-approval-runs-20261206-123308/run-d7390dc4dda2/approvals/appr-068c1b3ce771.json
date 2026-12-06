@@ -1,0 +1,21 @@
+{
+  "actor": "trainer-1",
+  "approval_id": "appr-068c1b3ce771",
+  "args_hash": "07a94a3f81bbc3ed89f68d280babcd869aa0a7433fa1e2d6ddc9970a2f44ee12",
+  "arguments": {
+    "content": "# 修复摘要：session-policy.ts 会话过期只比较日期\n\n## 问题\n`isSessionExpired` 原先只比较日期字符串（截取到 `YYYY-MM-DD`）：\n\n```ts\nconst expiresOn = session.expiresAt.slice(0, 10);\nconst currentDay = now.toISOString().slice(0, 10);\nreturn expiresOn < currentDay;\n```\n\n该实现丢失了时间精度，导致过期当天（包括到期时刻之后）都仍被判为“未过期”：\n\n- 到期时刻视为已过期: actual false, expected true\n- 到期后立即失效: actual false, expected true\n- 会话在过期时刻之后立即失效: actual false, expected true\n\n## 修复\n改为按毫秒级时间戳比较，并将到期时刻本身视为已过期（闭区间上界）：\n\n```ts\nconst expiresAt = Date.parse(session.expiresAt);\nreturn now.getTime() >= expiresAt;\n```\n\n## 验证\n`npm test` 结果：tests 7, pass 7, fail 0（baseline 为 pass 4 / fail 3）。\n\n- 到期前仍然有效（00:29:59.999）→ false ✅\n- 到期时刻视为已过期（00:30:00.000）→ true ✅\n- 到期后立即失效（00:30:00.001）→ true ✅\n- 会话在过期时刻之后立即失效 → true ✅\n- 登录流程相关用例不受影响 ✅\n\n## 改动文件\n- `src/auth/session-policy.ts`\n",
+    "overwrite": true,
+    "path": "artifacts/fix-summary.md"
+  },
+  "created_at": "2026-12-06T04:52:36.459362+00:00",
+  "decided_at": "2026-12-06T04:52:54.238890+00:00",
+  "expires_at": "2026-12-07T04:52:36.459362+00:00",
+  "fingerprint": "2d68a26d10baa340f436081ecf81df64f4d150372c3779af2ced5e3ab6ab751e",
+  "reason": null,
+  "run_id": "run-d7390dc4dda2",
+  "status": "approved",
+  "step": 7,
+  "tool_call_id": "call_00_uPTBBK3TCwI8rPBPAAJk7715",
+  "tool_name": "write_file",
+  "workspace_version": "b35c5ce866d6fd807ae60a9b214a563a75dd4f88647739902b60c82d81e2a5c5"
+}

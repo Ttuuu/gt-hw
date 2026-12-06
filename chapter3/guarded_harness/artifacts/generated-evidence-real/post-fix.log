@@ -1,0 +1,26 @@
+$ npm test --
+exit_code=0
+
+--- stdout ---
+
+> bug-fix-demo@1.0.0 test
+> node --import tsx --test "tests/**/*.test.ts"
+
+✔ 登录成功后返回会话令牌 (0.383209ms)
+✔ 密码错误时登录失败 (0.221041ms)
+✔ 到期前仍然有效 (0.452667ms)
+✔ 到期时刻视为已过期 (0.078166ms)
+✔ 到期后立即失效 (0.055916ms)
+✔ 会话在过期时刻之后立即失效 (0.365333ms)
+✔ 会话在过期时刻之前仍然有效 (0.057583ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.921625
+
+--- stderr ---
+

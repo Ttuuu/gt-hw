@@ -182,6 +182,7 @@ class StateStore:
         if unknown or state.status in {RunStatus.RUNNING, RunStatus.WAITING_APPROVAL}:
             state.status = RunStatus.WAITING_RECOVERY
             state.stop_reason = StopReason.UNKNOWN_RESULT if unknown else state.stop_reason
+            state.budget.pause_clock()
         self.save(state)
 
     def append_evidence(self, state: RunState, evidence: dict[str, Any]) -> None:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from guarded_harness.checkpoint import CheckpointStore
@@ -67,6 +68,18 @@ def test_workspace_change_invalidates_checkpoint_workspace_version(tmp_path: Pat
     (workspace / "a.txt").write_text("two", encoding="utf-8")
 
     assert store.workspace_version(workspace) != old_version
+
+
+def test_budget_elapsed_excludes_paused_intervals():
+    started = datetime(2026, 1, 1, tzinfo=UTC)
+    budget = Budget(max_seconds=30, started_at=started.isoformat())
+
+    budget.pause_clock(started + timedelta(seconds=10))
+    assert budget.elapsed_seconds(started + timedelta(seconds=20)) == 10
+
+    budget.resume_clock(started + timedelta(seconds=70))
+    assert budget.paused_seconds == 60
+    assert budget.elapsed_seconds(started + timedelta(seconds=75)) == 15
 
 
 def test_write_result_persistence_failure_requires_recovery_and_does_not_replay(tmp_path: Path):

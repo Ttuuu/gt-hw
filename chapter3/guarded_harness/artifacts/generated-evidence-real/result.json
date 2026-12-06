@@ -1,0 +1,9 @@
+{
+  "run_id": "run-791c3d5706a7",
+  "status": "completed",
+  "stop_reason": null,
+  "output": "已修复并验证通过。\n\n## 问题定位（有证据）\n`src/auth/session-policy.ts` 原实现：\n```ts\nconst expiresOn = session.expiresAt.slice(0, 10);\nconst currentDay = now.toISOString().slice(0, 10);\nreturn expiresOn < currentDay;\n```\n把时间截断到「日」，同一天内的时间被忽略；且到期时刻本身被判为未过期。\n\n## 复现\n运行 `npm test --` → exit_code=1，7 测试中 3 失败（`false !== true`）：\n- tests/session-boundary.test.ts「到期时刻视为已过期」\n- tests/session-boundary.test.ts「到期后立即失效」\n- tests/session-policy.test.ts「会话在过期时刻之后立即失效」\n\n## 修复（git diff 摘要）\n```diff\n export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n-  const expiresOn = session.expiresAt.slice(0, 10);\n-  const currentDay = now.toISOString().slice(0, 10);\n-  return expiresOn < currentDay;\n+  const expiresAt = Date.parse(session.expiresAt);\n+  if (Number.isNaN(expiresAt)) {\n+    return false;\n+  }\n+  return now.getTime() >= expiresAt;\n }\n```\n毫秒级比较，到期时刻视为已过期；无效日期返回 false（与原先「无法比较即不过期」一致，避免误判为过期）。\n\n## 验证\n运行 `npm test --` → exit_code=0：7 passed / 0 failed（原 3 个失败全部转绿，其余 4 个仍然通过）。\n\n## 产出\n- 修改：`src/auth/session-policy.ts`\n- 摘要：`artifacts/fix-summary.md`（含问题、复现、修复、验证、变更文件）",
+  "approval_id": null,
+  "message": null,
+  "state_path": "/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-hz20n1cl/runs/run-791c3d5706a7/state.json"
+}

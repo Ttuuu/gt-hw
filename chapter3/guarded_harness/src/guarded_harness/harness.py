@@ -165,6 +165,7 @@ class GuardedToolCallingAgent(ToolCallingAgent):
     ) -> None:
         requests = [self.approvals.load(self.run_state.run_id, approval_id) for approval_id in approval_ids]
         self.run_state.status = RunStatus.WAITING_APPROVAL
+        self.run_state.budget.pause_clock()
         self.run_state.pending_batch = {
             "step_number": memory_step.step_number,
             "model_output": memory_step.model_output,
@@ -266,6 +267,7 @@ class GuardedToolCallingAgent(ToolCallingAgent):
         except Exception as exc:
             self.run_state.status = RunStatus.WAITING_RECOVERY
             self.run_state.stop_reason = StopReason.UNKNOWN_RESULT
+            self.run_state.budget.pause_clock()
             self.store.save(self.run_state)
             self.checkpoints.save(self.run_state, self.run_state.history)
             raise HarnessPaused(RunStatus.WAITING_RECOVERY, f"result persistence failed: {exc}") from exc
@@ -385,6 +387,7 @@ class GuardedHarness:
             if checkpoint is None or not checkpoints.verify(checkpoint):
                 state.status = RunStatus.WAITING_RECOVERY
                 state.stop_reason = StopReason.UNKNOWN_RESULT
+                state.budget.pause_clock()
                 self.store.save(state)
                 audit.append("checkpoint_invalid", run_id=run_id)
                 return self._result(state, message="checkpoint missing, corrupt or unverifiable")
@@ -396,6 +399,7 @@ class GuardedHarness:
             if self._has_unknown_result(state):
                 state.status = RunStatus.WAITING_RECOVERY
                 state.stop_reason = StopReason.UNKNOWN_RESULT
+                state.budget.pause_clock()
                 self.store.save(state)
                 return self._result(state, message="unknown-result transaction requires reconciliation")
             if state.pending_batch:
@@ -409,8 +413,11 @@ class GuardedHarness:
                 elif any(request.get("workspace_version") != workspace_version(state.workspace) for request in requests):
                     state.status = RunStatus.WAITING_RECOVERY
                     state.stop_reason = StopReason.STALE_APPROVAL
+                    state.budget.pause_clock()
                     self.store.save(state)
                     return self._result(state, message="workspace changed since approval")
+                state.budget.resume_clock()
+                self.store.save(state)
                 agent = self._build_agent(state, audit)
                 try:
                     output, action_step = agent.resume_pending_batch()
@@ -420,9 +427,12 @@ class GuardedHarness:
                 if output.is_final_answer:
                     state.status = RunStatus.COMPLETED
                     state.output = output.output
+                    state.budget.pause_clock()
                     self.store.save(state)
                     audit.append("run_completed", run_id=state.run_id, output=output.output)
                     return self._result(state)
+            state.budget.resume_clock()
+            self.store.save(state)
             audit.append("run_resumed", run_id=state.run_id)
             return self._drive(state, audit)
 
@@ -468,6 +478,7 @@ class GuardedHarness:
         return AuditLog(self.store.run_dir(run_id) / "audit.jsonl").read(run_id)
 
     def _drive(self, state: RunState, audit: AuditLog) -> HarnessResult:
+        state.budget.resume_clock()
         agent = self._build_agent(state, audit)
         while state.step < state.budget.max_steps:
             if _elapsed_seconds(state) > state.budget.max_seconds:
@@ -485,6 +496,7 @@ class GuardedHarness:
             except Exception as exc:
                 state.status = RunStatus.FAILED
                 state.stop_reason = StopReason.COMPLETION_UNPROVEN
+                state.budget.pause_clock()
                 self.store.save(state)
                 audit.append("run_failed", run_id=state.run_id, error=str(exc))
                 return self._result(state, message=str(exc))
@@ -492,6 +504,7 @@ class GuardedHarness:
             if output.is_final_answer:
                 state.status = RunStatus.COMPLETED
                 state.output = output.output
+                state.budget.pause_clock()
                 self.store.save(state)
                 audit.append("run_completed", run_id=state.run_id, output=output.output)
                 return self._result(state)
@@ -557,6 +570,7 @@ class GuardedHarness:
     def _stop(self, state: RunState, reason: StopReason, audit: AuditLog) -> HarnessResult:
         state.status = RunStatus.STOPPED
         state.stop_reason = reason
+        state.budget.pause_clock()
         self.store.save(state)
         CheckpointStore(self.store.run_dir(state.run_id)).save(state, state.history)
         audit.append("run_stopped", run_id=state.run_id, stop_reason=reason.value)
@@ -618,9 +632,4 @@ def _history_item_to_step(item: dict[str, Any]) -> ActionStep:
 
 
 def _elapsed_seconds(state: RunState) -> float:
-    from datetime import datetime
-
-    try:
-        return max(0.0, datetime.now().astimezone().timestamp() - datetime.fromisoformat(state.budget.started_at).timestamp())
-    except ValueError:
-        return 0.0
+    return state.budget.elapsed_seconds()

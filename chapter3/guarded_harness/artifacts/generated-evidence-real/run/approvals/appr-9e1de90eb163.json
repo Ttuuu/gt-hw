@@ -1,0 +1,21 @@
+{
+  "actor": "evidence-generator",
+  "approval_id": "appr-9e1de90eb163",
+  "args_hash": "37f8eebe65a3abc68601a8715c8091ada207d841388ae89cd150e018f2f3415f",
+  "arguments": {
+    "content": "# 修复摘要：会话过期只比较日期\n\n## 问题\n`src/auth/session-policy.ts` 的 `isSessionExpired` 把 `expiresAt` 和当前时间都截断成日期字符串（`slice(0, 10)`）后用字典序比较：\n\n```ts\nconst expiresOn = session.expiresAt.slice(0, 10);\nconst currentDay = now.toISOString().slice(0, 10);\nreturn expiresOn < currentDay;\n```\n\n导致同一天内的时间被完全忽略：\n- 到期时刻（`00:30:00.000Z`）本身与 45 分钟后都被判为「未过期」；\n- 只有跨到下一个日期才会过期，粒度错误。\n\n## 复现\n`npm test --` → exit_code=1，7 个测试中 3 个失败（`false !== true`）：\n- tests/session-boundary.test.ts「到期时刻视为已过期」\n- tests/session-boundary.test.ts「到期后立即失效」\n- tests/session-policy.test.ts「会话在过期时刻之后立即失效」\n\n## 修复\n改为按毫秒级时间戳比较，并把到期时刻视为已过期（`>=`）：\n\n```ts\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresAt = Date.parse(session.expiresAt);\n  if (Number.isNaN(expiresAt)) {\n    return false;\n  }\n  return now.getTime() >= expiresAt;\n}\n```\n\n- 使用 `Date.parse` 保留完整时分秒毫秒信息，并正确处理时区偏移；\n- 无效日期（`NaN`）返回 `false`，避免把解析失败误判为过期（可视为安全默认值，行为与之前「无法比较即不过期」一致）。\n\n## 验证\n`npm test --` → exit_code=0：7 passed / 0 failed（原 3 个失败全部通过，其余 4 个仍通过）。\n\n## 变更文件\n- `src/auth/session-policy.ts`\n",
+    "overwrite": true,
+    "path": "artifacts/fix-summary.md"
+  },
+  "created_at": "2026-12-06T04:27:45.192192+00:00",
+  "decided_at": "2026-12-06T04:27:45.203722+00:00",
+  "expires_at": "2026-12-07T04:27:45.192192+00:00",
+  "fingerprint": "3e587fd25707d89a3f97cc5092552d33052172ee25dbaae0a857cb53cf2a0e33",
+  "reason": null,
+  "run_id": "run-791c3d5706a7",
+  "status": "approved",
+  "step": 7,
+  "tool_call_id": "call_00_rLsQc2uN00LcQAcLXpyF0635",
+  "tool_name": "write_file",
+  "workspace_version": "9686546db4535ef3488db1ee019267e912d57347c69ec746c217bffe708ca091"
+}

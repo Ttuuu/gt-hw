@@ -1,0 +1,24 @@
+{
+  "actor": "trainer-1",
+  "approval_id": "appr-a4a06e55401b",
+  "args_hash": "2bf4198415ef5517084f19a04fb2d39a61851c6da5014d370a957f106e6e6cb9",
+  "arguments": {
+    "argv": [
+      "git",
+      "diff",
+      "--",
+      "src/auth/session-policy.ts"
+    ]
+  },
+  "created_at": "2026-12-06T04:51:22.553160+00:00",
+  "decided_at": "2026-12-06T04:52:16.586771+00:00",
+  "expires_at": "2026-12-07T04:51:22.553160+00:00",
+  "fingerprint": "12dc5a9d56fe8c7031e954580ea4cc59bc6c9f022c87da27302e35e53597746b",
+  "reason": null,
+  "run_id": "run-d7390dc4dda2",
+  "status": "approved",
+  "step": 6,
+  "tool_call_id": "call_00_ID38P6D4vliEzuBjbQ6I4534",
+  "tool_name": "run_command",
+  "workspace_version": "b35c5ce866d6fd807ae60a9b214a563a75dd4f88647739902b60c82d81e2a5c5"
+}

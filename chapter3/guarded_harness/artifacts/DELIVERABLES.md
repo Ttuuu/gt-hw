@@ -23,10 +23,32 @@ The script really executed baseline `npm test --`, the Harness tool loop, approv
 post-fix `npm test --`, Checkpoint writes and audit writes. The deterministic fake model only
 controls which tool calls are proposed; all side effects and evidence are real.
 
+## 2.5 Real-Model Manual Approval Run
+
+- Directory: `artifacts/manual-approval-runs-20261206-123308/run-d7390dc4dda2/`
+- Complete run record: `.../run-record.md`
+- Audit summary: `.../audit-record.md`
+- Audit JSONL: `.../audit.jsonl`
+- State: `.../state.json`
+- Checkpoints: `.../checkpoints/`
+- Status: `completed`
+- Human approvals: 5
+- Audit events: 76
+
+## 2.6 Real-Model Auto-Approved Evidence
+
+- Directory: `artifacts/generated-evidence-real/`
+- Summary: `artifacts/generated-evidence-real/summary.json`
+- Complete run: `artifacts/generated-evidence-real/run-record.md`
+- Audit: `artifacts/generated-evidence-real/audit-record.jsonl`
+- Recovery: `artifacts/generated-evidence-real/recovery-record.md`
+- Model: `openai`
+- Status: `completed`
+
 ## 3. pytest Result
 
 - Actual output: `artifacts/test-results.txt`
-- Result: `..........s................. [100%]`
+- Result: `...........s.................. [100%]`
 - The skipped test is `test_real_model.py` without an API key.
 
 ## 4. Manual Complete Run

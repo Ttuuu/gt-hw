@@ -148,6 +148,44 @@ class Budget:
     tool_calls_used: int = 0
     tokens_used: int = 0
     started_at: str = field(default_factory=utc_now)
+    paused_seconds: float = 0.0
+    paused_since: str | None = None
+
+    def pause_clock(self, now: datetime | None = None) -> None:
+        """Pause the active-time clock without discarding elapsed work time."""
+        if self.paused_since is None:
+            self.paused_since = (now or datetime.now(UTC)).isoformat()
+
+    def resume_clock(self, now: datetime | None = None) -> None:
+        """Resume the active-time clock and accumulate the paused interval."""
+        if self.paused_since is None:
+            return
+        current = now or datetime.now(UTC)
+        try:
+            paused_at = _parse_datetime(self.paused_since)
+        except ValueError:
+            self.paused_since = None
+            return
+        self.paused_seconds += max(0.0, (current - paused_at).total_seconds())
+        self.paused_since = None
+
+    def elapsed_seconds(self, now: datetime | None = None) -> float:
+        """Return wall-clock time minus explicitly paused intervals."""
+        current = now or datetime.now(UTC)
+        try:
+            started_at = _parse_datetime(self.started_at)
+        except ValueError:
+            return 0.0
+        wall_seconds = max(0.0, (current - started_at).total_seconds())
+        paused_seconds = self.paused_seconds
+        if self.paused_since is not None:
+            try:
+                paused_at = _parse_datetime(self.paused_since)
+            except ValueError:
+                pass
+            else:
+                paused_seconds += max(0.0, (current - paused_at).total_seconds())
+        return max(0.0, wall_seconds - paused_seconds)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -156,6 +194,13 @@ class Budget:
     def from_dict(cls, data: dict[str, Any]) -> "Budget":
         allowed = {field_name for field_name in cls.__dataclass_fields__}
         return cls(**{key: value for key, value in data.items() if key in allowed})
+
+
+def _parse_datetime(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
 
 
 @dataclass(slots=True)

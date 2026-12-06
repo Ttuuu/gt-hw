@@ -1,0 +1,19 @@
+{
+  "actor": "evidence-generator",
+  "approval_id": "appr-dbf85020fe08",
+  "args_hash": "c99e0e70ba976626855bf7f83fc0e333b57833bcaf3dcfba16215a6e4fa3e208",
+  "arguments": {
+    "target": ""
+  },
+  "created_at": "2026-12-06T04:27:40.342554+00:00",
+  "decided_at": "2026-12-06T04:27:40.353263+00:00",
+  "expires_at": "2026-12-07T04:27:40.342554+00:00",
+  "fingerprint": "b23664d004a96e1384a8c032eeec35546aab067dd8be8cccf6aaf47521d32c13",
+  "reason": null,
+  "run_id": "run-791c3d5706a7",
+  "status": "approved",
+  "step": 3,
+  "tool_call_id": "call_00_ksvPNrp3dNcvhjyI3Gp24605",
+  "tool_name": "run_test",
+  "workspace_version": "bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab"
+}
