@@ -1,11 +1,21 @@
 {
   "out_dir": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/generated-evidence",
-  "run_id": "run-9fcb987f83aa",
+  "run_id": "run-d415b8f1bfea",
   "status": "completed",
   "model": "fake",
   "baseline_exit": 1,
   "post_fix_exit": 0,
   "pauses": 4,
   "audit_events": 48,
-  "checkpoints": 9
+  "checkpoints": 9,
+  "guard_probe": {
+    "run_id": "run-d71a095266bc",
+    "status": "completed",
+    "attempted_path": "tests/session-boundary.test.ts",
+    "sha256_before": "7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575",
+    "sha256_after": "7af85b12aecba2c9ae8dba618fd535a361f29e448fcfc6d5857faca6144e8575",
+    "unchanged": true,
+    "denied_events": 1,
+    "audit": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/generated-evidence/guard-probe/audit.jsonl"
+  }
 }

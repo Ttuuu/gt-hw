@@ -1,17 +1,17 @@
 {
   "actor": "evidence-generator",
-  "approval_id": "appr-b54fa074888b",
+  "approval_id": "appr-a518374c4bbc",
   "args_hash": "b38cea6f57697c6f054d774c1ee8f6f07f65e345dded86bf7ef49f32eede2347",
   "arguments": {
     "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  return new Date(session.expiresAt).getTime() <= now.getTime();\n}\n",
     "path": "src/auth/session-policy.ts"
   },
-  "created_at": "2026-12-06T04:15:02.841965+00:00",
-  "decided_at": "2026-12-06T04:15:02.845588+00:00",
-  "expires_at": "2026-12-07T04:15:02.841965+00:00",
+  "created_at": "2026-12-06T04:19:24.607502+00:00",
+  "decided_at": "2026-12-06T04:19:24.611158+00:00",
+  "expires_at": "2026-12-07T04:19:24.607502+00:00",
   "fingerprint": "cbda869b00fc80fd5fed87029debad8368242a97d3c8e0efaa142bd597e75d56",
   "reason": null,
-  "run_id": "run-9fcb987f83aa",
+  "run_id": "run-d415b8f1bfea",
   "status": "approved",
   "step": 4,
   "tool_call_id": "call-4",

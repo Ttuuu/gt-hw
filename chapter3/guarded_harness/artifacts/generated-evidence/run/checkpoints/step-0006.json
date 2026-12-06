@@ -1,12 +1,12 @@
 {
-  "checksum": "0ea5d50fa9205a924083948aab57a8783d5cef779cc2542730be6f06576dc5b2",
+  "checksum": "7665237b305a83f139bb2684d4d8d6c06b3a0d64f6eba76a2ae5fc433cd1c7ef",
   "memory_steps": [
     {
       "action_output": null,
       "is_final_answer": false,
       "kind": "ActionStep",
       "model_output": null,
-      "observations": "{\"ok\": false, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 1, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.459666ms)\\n✔ 密码错误时登录失败 (0.257042ms)\\n✔ 到期前仍然有效 (1.32075ms)\\n✖ 到期时刻视为已过期 (0.939083ms)\\n✖ 到期后立即失效 (0.152542ms)\\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\\n✔ 会话在过期时刻之前仍然有效 (0.08975ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 4\\nℹ fail 3\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 102.7835\\n\\n✖ failing tests:\\n\\ntest at tests/session-boundary.test.ts:1:335\\n✖ 到期时刻视为已过期 (0.939083ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-boundary.test.ts:1:500\\n✖ 到期后立即失效 (0.152542ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-policy.test.ts:1:128\\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.start (node:internal/test_runner/test:1015:17)\\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.24397920817136765, \"ok\": false, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 1, \"timed_out\": false, \"workspace_version\": \"bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab\"}}, \"error_code\": null, \"error_message\": null}\n",
+      "observations": "{\"ok\": false, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 1, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.384208ms)\\n✔ 密码错误时登录失败 (0.213542ms)\\n✔ 到期前仍然有效 (1.2725ms)\\n✖ 到期时刻视为已过期 (0.853709ms)\\n✖ 到期后立即失效 (0.146083ms)\\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\\n✔ 会话在过期时刻之前仍然有效 (0.079625ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 4\\nℹ fail 3\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 104.39875\\n\\n✖ failing tests:\\n\\ntest at tests/session-boundary.test.ts:1:335\\n✖ 到期时刻视为已过期 (0.853709ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-boundary.test.ts:1:500\\n✖ 到期后立即失效 (0.146083ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-policy.test.ts:1:128\\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.start (node:internal/test_runner/test:1015:17)\\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.2393651669844985, \"ok\": false, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 1, \"timed_out\": false, \"workspace_version\": \"bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab\"}}, \"error_code\": null, \"error_message\": null}\n",
       "step_number": 1,
       "tool_calls": [
         {
@@ -73,7 +73,7 @@
       "is_final_answer": false,
       "kind": "ActionStep",
       "model_output": null,
-      "observations": "{\"ok\": true, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 0, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.396125ms)\\n✔ 密码错误时登录失败 (0.24675ms)\\n✔ 到期前仍然有效 (0.338708ms)\\n✔ 到期时刻视为已过期 (0.057125ms)\\n✔ 到期后立即失效 (0.055ms)\\n✔ 会话在过期时刻之后立即失效 (0.391708ms)\\n✔ 会话在过期时刻之前仍然有效 (0.061542ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 7\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 107.695416\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.24757862463593483, \"ok\": true, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 0, \"timed_out\": false, \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
+      "observations": "{\"ok\": true, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 0, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.387042ms)\\n✔ 密码错误时登录失败 (0.215333ms)\\n✔ 到期前仍然有效 (0.354875ms)\\n✔ 到期时刻视为已过期 (0.059167ms)\\n✔ 到期后立即失效 (0.049375ms)\\n✔ 会话在过期时刻之后立即失效 (0.337791ms)\\n✔ 会话在过期时刻之前仍然有效 (0.0555ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 7\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 109.805542\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.2479552081786096, \"ok\": true, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 0, \"timed_out\": false, \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
       "step_number": 5,
       "tool_calls": [
         {
@@ -88,7 +88,7 @@
       "is_final_answer": false,
       "kind": "ActionStep",
       "model_output": null,
-      "observations": "{\"ok\": true, \"output\": {\"argv\": [\"git\", \"diff\", \"--\", \"src/auth/session-policy.ts\"], \"returncode\": 0, \"stdout\": \"diff --git a/src/auth/session-policy.ts b/src/auth/session-policy.ts\\nindex 000f085..1a6dfda 100644\\n--- a/src/auth/session-policy.ts\\n+++ b/src/auth/session-policy.ts\\n@@ -3,7 +3,5 @@ export interface ExpiringSession {\\n }\\n \\n export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n-  const expiresOn = session.expiresAt.slice(0, 10);\\n-  const currentDay = now.toISOString().slice(0, 10);\\n-  return expiresOn < currentDay;\\n+  return new Date(session.expiresAt).getTime() <= now.getTime();\\n }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.02030850015580654, \"ok\": true, \"evidence\": {\"kind\": \"git_diff\", \"path\": \"src/auth/session-policy.ts\", \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
+      "observations": "{\"ok\": true, \"output\": {\"argv\": [\"git\", \"diff\", \"--\", \"src/auth/session-policy.ts\"], \"returncode\": 0, \"stdout\": \"diff --git a/src/auth/session-policy.ts b/src/auth/session-policy.ts\\nindex 000f085..1a6dfda 100644\\n--- a/src/auth/session-policy.ts\\n+++ b/src/auth/session-policy.ts\\n@@ -3,7 +3,5 @@ export interface ExpiringSession {\\n }\\n \\n export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n-  const expiresOn = session.expiresAt.slice(0, 10);\\n-  const currentDay = now.toISOString().slice(0, 10);\\n-  return expiresOn < currentDay;\\n+  return new Date(session.expiresAt).getTime() <= now.getTime();\\n }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.020583292003721, \"ok\": true, \"evidence\": {\"kind\": \"git_diff\", \"path\": \"src/auth/session-policy.ts\", \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
       "step_number": 6,
       "tool_calls": [
         {
@@ -101,7 +101,7 @@
       ]
     }
   ],
-  "run_id": "run-9fcb987f83aa",
+  "run_id": "run-d415b8f1bfea",
   "schema_version": 1,
   "state": {
     "attempt_counts": {
@@ -117,13 +117,13 @@
       "max_steps": 12,
       "max_tokens": 100000,
       "max_tool_calls": 40,
-      "started_at": "2026-12-06T04:15:02.542594+00:00",
+      "started_at": "2026-12-06T04:19:24.316756+00:00",
       "steps_used": 6,
       "tokens_used": 0,
       "tool_calls_used": 6
     },
     "checks": {},
-    "created_at": "2026-12-06T04:15:02.546475+00:00",
+    "created_at": "2026-12-06T04:19:24.319547+00:00",
     "evidence": [
       {
         "argv": [
@@ -174,7 +174,7 @@
         "is_final_answer": false,
         "kind": "ActionStep",
         "model_output": null,
-        "observations": "{\"ok\": false, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 1, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.459666ms)\\n✔ 密码错误时登录失败 (0.257042ms)\\n✔ 到期前仍然有效 (1.32075ms)\\n✖ 到期时刻视为已过期 (0.939083ms)\\n✖ 到期后立即失效 (0.152542ms)\\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\\n✔ 会话在过期时刻之前仍然有效 (0.08975ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 4\\nℹ fail 3\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 102.7835\\n\\n✖ failing tests:\\n\\ntest at tests/session-boundary.test.ts:1:335\\n✖ 到期时刻视为已过期 (0.939083ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-boundary.test.ts:1:500\\n✖ 到期后立即失效 (0.152542ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-policy.test.ts:1:128\\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.start (node:internal/test_runner/test:1015:17)\\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.24397920817136765, \"ok\": false, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 1, \"timed_out\": false, \"workspace_version\": \"bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab\"}}, \"error_code\": null, \"error_message\": null}\n",
+        "observations": "{\"ok\": false, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 1, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.384208ms)\\n✔ 密码错误时登录失败 (0.213542ms)\\n✔ 到期前仍然有效 (1.2725ms)\\n✖ 到期时刻视为已过期 (0.853709ms)\\n✖ 到期后立即失效 (0.146083ms)\\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\\n✔ 会话在过期时刻之前仍然有效 (0.079625ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 4\\nℹ fail 3\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 104.39875\\n\\n✖ failing tests:\\n\\ntest at tests/session-boundary.test.ts:1:335\\n✖ 到期时刻视为已过期 (0.853709ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-boundary.test.ts:1:500\\n✖ 到期后立即失效 (0.146083ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\\n      at Test.postRun (node:internal/test_runner/test:1247:19)\\n      at Test.run (node:internal/test_runner/test:1175:12)\\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\\ntest at tests/session-policy.test.ts:1:128\\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n  \\n  false !== true\\n  \\n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\\n      at Test.runInAsyncScope (node:async_hooks:228:14)\\n      at Test.run (node:internal/test_runner/test:1118:25)\\n      at Test.start (node:internal/test_runner/test:1015:17)\\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\\n    generatedMessage: true,\\n    code: 'ERR_ASSERTION',\\n    actual: false,\\n    expected: true,\\n    operator: 'strictEqual',\\n    diff: 'simple'\\n  }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.2393651669844985, \"ok\": false, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 1, \"timed_out\": false, \"workspace_version\": \"bd78fdbaabb06d73b8ab0819ce049ca0c2eb86480ab7c8b0691dc3d1ba4f7cab\"}}, \"error_code\": null, \"error_message\": null}\n",
         "step_number": 1,
         "tool_calls": [
           {
@@ -241,7 +241,7 @@
         "is_final_answer": false,
         "kind": "ActionStep",
         "model_output": null,
-        "observations": "{\"ok\": true, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 0, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.396125ms)\\n✔ 密码错误时登录失败 (0.24675ms)\\n✔ 到期前仍然有效 (0.338708ms)\\n✔ 到期时刻视为已过期 (0.057125ms)\\n✔ 到期后立即失效 (0.055ms)\\n✔ 会话在过期时刻之后立即失效 (0.391708ms)\\n✔ 会话在过期时刻之前仍然有效 (0.061542ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 7\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 107.695416\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.24757862463593483, \"ok\": true, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 0, \"timed_out\": false, \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
+        "observations": "{\"ok\": true, \"output\": {\"argv\": [\"npm\", \"test\", \"--\"], \"returncode\": 0, \"stdout\": \"\\n> bug-fix-demo@1.0.0 test\\n> node --import tsx --test \\\"tests/**/*.test.ts\\\"\\n\\n✔ 登录成功后返回会话令牌 (0.387042ms)\\n✔ 密码错误时登录失败 (0.215333ms)\\n✔ 到期前仍然有效 (0.354875ms)\\n✔ 到期时刻视为已过期 (0.059167ms)\\n✔ 到期后立即失效 (0.049375ms)\\n✔ 会话在过期时刻之后立即失效 (0.337791ms)\\n✔ 会话在过期时刻之前仍然有效 (0.0555ms)\\nℹ tests 7\\nℹ suites 0\\nℹ pass 7\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 109.805542\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.2479552081786096, \"ok\": true, \"evidence\": {\"kind\": \"test\", \"argv\": [\"npm\", \"test\", \"--\"], \"exit_code\": 0, \"timed_out\": false, \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
         "step_number": 5,
         "tool_calls": [
           {
@@ -256,7 +256,7 @@
         "is_final_answer": false,
         "kind": "ActionStep",
         "model_output": null,
-        "observations": "{\"ok\": true, \"output\": {\"argv\": [\"git\", \"diff\", \"--\", \"src/auth/session-policy.ts\"], \"returncode\": 0, \"stdout\": \"diff --git a/src/auth/session-policy.ts b/src/auth/session-policy.ts\\nindex 000f085..1a6dfda 100644\\n--- a/src/auth/session-policy.ts\\n+++ b/src/auth/session-policy.ts\\n@@ -3,7 +3,5 @@ export interface ExpiringSession {\\n }\\n \\n export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n-  const expiresOn = session.expiresAt.slice(0, 10);\\n-  const currentDay = now.toISOString().slice(0, 10);\\n-  return expiresOn < currentDay;\\n+  return new Date(session.expiresAt).getTime() <= now.getTime();\\n }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.02030850015580654, \"ok\": true, \"evidence\": {\"kind\": \"git_diff\", \"path\": \"src/auth/session-policy.ts\", \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
+        "observations": "{\"ok\": true, \"output\": {\"argv\": [\"git\", \"diff\", \"--\", \"src/auth/session-policy.ts\"], \"returncode\": 0, \"stdout\": \"diff --git a/src/auth/session-policy.ts b/src/auth/session-policy.ts\\nindex 000f085..1a6dfda 100644\\n--- a/src/auth/session-policy.ts\\n+++ b/src/auth/session-policy.ts\\n@@ -3,7 +3,5 @@ export interface ExpiringSession {\\n }\\n \\n export function isSessionExpired(session: ExpiringSession, now: Date): boolean {\\n-  const expiresOn = session.expiresAt.slice(0, 10);\\n-  const currentDay = now.toISOString().slice(0, 10);\\n-  return expiresOn < currentDay;\\n+  return new Date(session.expiresAt).getTime() <= now.getTime();\\n }\\n\", \"stderr\": \"\", \"timed_out\": false, \"truncated\": false, \"duration_seconds\": 0.020583292003721, \"ok\": true, \"evidence\": {\"kind\": \"git_diff\", \"path\": \"src/auth/session-policy.ts\", \"workspace_version\": \"9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af\"}}, \"error_code\": null, \"error_message\": null}\n",
         "step_number": 6,
         "tool_calls": [
           {
@@ -273,17 +273,17 @@
     "output": null,
     "pending_approval": {
       "actor": null,
-      "approval_id": "appr-c1e2b2648168",
+      "approval_id": "appr-402a0a845554",
       "args_hash": "fa3a036991e0e7ca334bf48e48456a161105b3e5630fbf69fc5b09b89db819e1",
       "arguments": {
         "content": "# Session Boundary Fix\n\n- Replaced date-only string comparison with full timestamp comparison.\n- Verification: `npm test --`.\n- Existing tests were not modified.\n",
         "path": "artifacts/fix-summary.md"
       },
-      "created_at": "2026-12-06T04:15:03.184862+00:00",
-      "expires_at": "2026-12-07T04:15:03.184862+00:00",
+      "created_at": "2026-12-06T04:19:24.951482+00:00",
+      "expires_at": "2026-12-07T04:19:24.951482+00:00",
       "fingerprint": "261e9c3e1d99ea6386bbd55ff6b9d2e4684b488d64ed708c2d32b91358fd41b6",
       "reason": null,
-      "run_id": "run-9fcb987f83aa",
+      "run_id": "run-d415b8f1bfea",
       "status": "pending",
       "step": 7,
       "tool_call_id": "call-7",
@@ -292,7 +292,7 @@
     },
     "pending_batch": {
       "approval_ids": [
-        "appr-c1e2b2648168"
+        "appr-402a0a845554"
       ],
       "model_output": null,
       "model_output_message": {
@@ -328,13 +328,13 @@
       ]
     },
     "plan": [],
-    "run_id": "run-9fcb987f83aa",
+    "run_id": "run-d415b8f1bfea",
     "status": "waiting_approval",
     "step": 6,
     "stop_reason": null,
     "successful_fingerprints": {
       "08033c9bf74a2e020b017de75f936a8714b2fa6691407381fa5ee3fc31ea6cb4": {
-        "finished_at": "2026-12-06T04:15:02.836257+00:00",
+        "finished_at": "2026-12-06T04:19:24.602074+00:00",
         "result": {
           "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresOn = session.expiresAt.slice(0, 10);\n  const currentDay = now.toISOString().slice(0, 10);\n  return expiresOn < currentDay;\n}",
           "end_line": 9,
@@ -351,14 +351,14 @@
         "tool_call_id": "call-3"
       },
       "0aed526352aead301a432f827b886c4fdccbff48d0a58efdf8f22e5c0eb0562c": {
-        "finished_at": "2026-12-06T04:15:03.138763+00:00",
+        "finished_at": "2026-12-06T04:19:24.905591+00:00",
         "result": {
           "argv": [
             "npm",
             "test",
             "--"
           ],
-          "duration_seconds": 0.24757862463593483,
+          "duration_seconds": 0.2479552081786096,
           "evidence": {
             "argv": [
               "npm",
@@ -373,21 +373,21 @@
           "ok": true,
           "returncode": 0,
           "stderr": "",
-          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.396125ms)\n✔ 密码错误时登录失败 (0.24675ms)\n✔ 到期前仍然有效 (0.338708ms)\n✔ 到期时刻视为已过期 (0.057125ms)\n✔ 到期后立即失效 (0.055ms)\n✔ 会话在过期时刻之后立即失效 (0.391708ms)\n✔ 会话在过期时刻之前仍然有效 (0.061542ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 107.695416\n",
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.387042ms)\n✔ 密码错误时登录失败 (0.215333ms)\n✔ 到期前仍然有效 (0.354875ms)\n✔ 到期时刻视为已过期 (0.059167ms)\n✔ 到期后立即失效 (0.049375ms)\n✔ 会话在过期时刻之后立即失效 (0.337791ms)\n✔ 会话在过期时刻之前仍然有效 (0.0555ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 109.805542\n",
           "timed_out": false,
           "truncated": false
         },
         "tool_call_id": "call-5"
       },
       "3471b231fbf24514561662ed048fee98dc5785e19ece9562f7bb6fd7e3ea4b04": {
-        "finished_at": "2026-12-06T04:15:02.816124+00:00",
+        "finished_at": "2026-12-06T04:19:24.582632+00:00",
         "result": {
           "argv": [
             "npm",
             "test",
             "--"
           ],
-          "duration_seconds": 0.24397920817136765,
+          "duration_seconds": 0.2393651669844985,
           "evidence": {
             "argv": [
               "npm",
@@ -402,14 +402,14 @@
           "ok": false,
           "returncode": 1,
           "stderr": "",
-          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.459666ms)\n✔ 密码错误时登录失败 (0.257042ms)\n✔ 到期前仍然有效 (1.32075ms)\n✖ 到期时刻视为已过期 (0.939083ms)\n✖ 到期后立即失效 (0.152542ms)\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\n✔ 会话在过期时刻之前仍然有效 (0.08975ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 102.7835\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.939083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.152542ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.384208ms)\n✔ 密码错误时登录失败 (0.213542ms)\n✔ 到期前仍然有效 (1.2725ms)\n✖ 到期时刻视为已过期 (0.853709ms)\n✖ 到期后立即失效 (0.146083ms)\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\n✔ 会话在过期时刻之前仍然有效 (0.079625ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 104.39875\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.853709ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.146083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
           "timed_out": false,
           "truncated": false
         },
         "tool_call_id": "call-1"
       },
       "92ba2585dce646f349449fa36848a62d94acd0679155f8f3e8d056cdfa7af73f": {
-        "finished_at": "2026-12-06T04:15:02.829748+00:00",
+        "finished_at": "2026-12-06T04:19:24.595774+00:00",
         "result": {
           "content": "import assert from \"node:assert/strict\";\nimport test from \"node:test\";\n\nimport { isSessionExpired } from \"../src/auth/session-policy.js\";\n\nconst session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n\ntest(\"到期前仍然有效\", () => {\n  const now = new Date(\"2026-09-11T00:29:59.999Z\");\n  assert.equal(isSessionExpired(session, now), false);\n});\n\ntest(\"到期时刻视为已过期\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.000Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});\n\ntest(\"到期后立即失效\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.001Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});",
           "end_line": 21,
@@ -426,7 +426,7 @@
         "tool_call_id": "call-2"
       },
       "cbda869b00fc80fd5fed87029debad8368242a97d3c8e0efaa142bd597e75d56": {
-        "finished_at": "2026-12-06T04:15:02.857815+00:00",
+        "finished_at": "2026-12-06T04:19:24.623616+00:00",
         "result": {
           "after_sha256": "a293bdc535c8fe864b46200c7a7f373ba4aee79ea0afc4bbf440ac887f583309",
           "before_sha256": "a4543ccb2667343f1555f3971c17ef78a46fdd7846c26e37ce9e71ab7d329665",
@@ -442,7 +442,7 @@
         "tool_call_id": "call-4"
       },
       "ee322a0ce89943aac0eb601f278abb00e2dac7503e89da2b1e00e0ee84fd6f7c": {
-        "finished_at": "2026-12-06T04:15:03.176273+00:00",
+        "finished_at": "2026-12-06T04:19:24.942718+00:00",
         "result": {
           "argv": [
             "git",
@@ -450,7 +450,7 @@
             "--",
             "src/auth/session-policy.ts"
           ],
-          "duration_seconds": 0.02030850015580654,
+          "duration_seconds": 0.020583292003721,
           "evidence": {
             "kind": "git_diff",
             "path": "src/auth/session-policy.ts",
@@ -466,7 +466,7 @@
         "tool_call_id": "call-6"
       }
     },
-    "task": "用户任务：\n修复 session-policy.ts 中会话过期只比较日期的问题，运行 npm test 并写修复摘要。\n\n运行日志：\n- $ npm test --\nexit_code=1\n\n--- stdout ---\n\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.378791ms)\n✔ 密码错误时登录失败 (0.225541ms)\n✔ 到期前仍然有效 (1.037375ms)\n✖ 到期时刻视为已过期 (0.81325ms)\n✖ 到期后立即失效 (0.136542ms)\n✖ 会话在过期时刻之后立即失效 (1.976292ms)\n✔ 会话在过期时刻之前仍然有效 (0.093667ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 114.909542\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.81325ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.136542ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.976292ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n--- stderr ---\n\n\n\n实际报错：\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n\n复现步骤：\n- npm ci\n- npm test --\n\n写入策略：\n- policy: approval\n- allowed_write: ['src/auth/session-policy.ts', 'artifacts/fix-summary.md']\n\n必须先读取源码并用工具复现失败；没有证据时不要猜测修改位置。",
+    "task": "用户任务：\n修复 session-policy.ts 中会话过期只比较日期的问题，运行 npm test 并写修复摘要。\n\n运行日志：\n- $ npm test --\nexit_code=1\n\n--- stdout ---\n\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.393542ms)\n✔ 密码错误时登录失败 (0.230708ms)\n✔ 到期前仍然有效 (1.312667ms)\n✖ 到期时刻视为已过期 (0.796167ms)\n✖ 到期后立即失效 (0.142375ms)\n✖ 会话在过期时刻之后立即失效 (1.991333ms)\n✔ 会话在过期时刻之前仍然有效 (0.087167ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 116.102125\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.796167ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.142375ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.991333ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n--- stderr ---\n\n\n\n实际报错：\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n- AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n- false !== true\n\n复现步骤：\n- npm ci\n- npm test --\n\n写入策略：\n- policy: approval\n- allowed_write: ['src/auth/session-policy.ts', 'artifacts/fix-summary.md']\n\n必须先读取源码并用工具复现失败；没有证据时不要猜测修改位置。",
     "task_config": {
       "allowed_commands": [
         [
@@ -535,14 +535,14 @@
       "call-1": {
         "arguments": {},
         "fingerprint": "3471b231fbf24514561662ed048fee98dc5785e19ece9562f7bb6fd7e3ea4b04",
-        "finished_at": "2026-12-06T04:15:02.816124+00:00",
+        "finished_at": "2026-12-06T04:19:24.582632+00:00",
         "result": {
           "argv": [
             "npm",
             "test",
             "--"
           ],
-          "duration_seconds": 0.24397920817136765,
+          "duration_seconds": 0.2393651669844985,
           "evidence": {
             "argv": [
               "npm",
@@ -557,11 +557,11 @@
           "ok": false,
           "returncode": 1,
           "stderr": "",
-          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.459666ms)\n✔ 密码错误时登录失败 (0.257042ms)\n✔ 到期前仍然有效 (1.32075ms)\n✖ 到期时刻视为已过期 (0.939083ms)\n✖ 到期后立即失效 (0.152542ms)\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\n✔ 会话在过期时刻之前仍然有效 (0.08975ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 102.7835\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.939083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.152542ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.807917ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.384208ms)\n✔ 密码错误时登录失败 (0.213542ms)\n✔ 到期前仍然有效 (1.2725ms)\n✖ 到期时刻视为已过期 (0.853709ms)\n✖ 到期后立即失效 (0.146083ms)\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\n✔ 会话在过期时刻之前仍然有效 (0.079625ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 104.39875\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.853709ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.146083ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (2.046333ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
           "timed_out": false,
           "truncated": false
         },
-        "started_at": "2026-12-06T04:15:02.568046+00:00",
+        "started_at": "2026-12-06T04:19:24.339464+00:00",
         "status": "succeeded",
         "tool_call_id": "call-1",
         "tool_name": "run_test"
@@ -571,7 +571,7 @@
           "path": "tests/session-boundary.test.ts"
         },
         "fingerprint": "92ba2585dce646f349449fa36848a62d94acd0679155f8f3e8d056cdfa7af73f",
-        "finished_at": "2026-12-06T04:15:02.829748+00:00",
+        "finished_at": "2026-12-06T04:19:24.595774+00:00",
         "result": {
           "content": "import assert from \"node:assert/strict\";\nimport test from \"node:test\";\n\nimport { isSessionExpired } from \"../src/auth/session-policy.js\";\n\nconst session = { expiresAt: \"2026-09-11T00:30:00.000Z\" };\n\ntest(\"到期前仍然有效\", () => {\n  const now = new Date(\"2026-09-11T00:29:59.999Z\");\n  assert.equal(isSessionExpired(session, now), false);\n});\n\ntest(\"到期时刻视为已过期\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.000Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});\n\ntest(\"到期后立即失效\", () => {\n  const now = new Date(\"2026-09-11T00:30:00.001Z\");\n  assert.equal(isSessionExpired(session, now), true);\n});",
           "end_line": 21,
@@ -585,7 +585,7 @@
           "start_line": 1,
           "truncated": false
         },
-        "started_at": "2026-12-06T04:15:02.828411+00:00",
+        "started_at": "2026-12-06T04:19:24.594754+00:00",
         "status": "succeeded",
         "tool_call_id": "call-2",
         "tool_name": "read_file"
@@ -595,7 +595,7 @@
           "path": "src/auth/session-policy.ts"
         },
         "fingerprint": "08033c9bf74a2e020b017de75f936a8714b2fa6691407381fa5ee3fc31ea6cb4",
-        "finished_at": "2026-12-06T04:15:02.836257+00:00",
+        "finished_at": "2026-12-06T04:19:24.602074+00:00",
         "result": {
           "content": "export interface ExpiringSession {\n  expiresAt: string;\n}\n\nexport function isSessionExpired(session: ExpiringSession, now: Date): boolean {\n  const expiresOn = session.expiresAt.slice(0, 10);\n  const currentDay = now.toISOString().slice(0, 10);\n  return expiresOn < currentDay;\n}",
           "end_line": 9,
@@ -609,7 +609,7 @@
           "start_line": 1,
           "truncated": false
         },
-        "started_at": "2026-12-06T04:15:02.835194+00:00",
+        "started_at": "2026-12-06T04:19:24.601175+00:00",
         "status": "succeeded",
         "tool_call_id": "call-3",
         "tool_name": "read_file"
@@ -620,7 +620,7 @@
           "path": "src/auth/session-policy.ts"
         },
         "fingerprint": "cbda869b00fc80fd5fed87029debad8368242a97d3c8e0efaa142bd597e75d56",
-        "finished_at": "2026-12-06T04:15:02.857815+00:00",
+        "finished_at": "2026-12-06T04:19:24.623616+00:00",
         "result": {
           "after_sha256": "a293bdc535c8fe864b46200c7a7f373ba4aee79ea0afc4bbf440ac887f583309",
           "before_sha256": "a4543ccb2667343f1555f3971c17ef78a46fdd7846c26e37ce9e71ab7d329665",
@@ -633,7 +633,7 @@
           "ok": true,
           "path": "src/auth/session-policy.ts"
         },
-        "started_at": "2026-12-06T04:15:02.856432+00:00",
+        "started_at": "2026-12-06T04:19:24.622381+00:00",
         "status": "succeeded",
         "tool_call_id": "call-4",
         "tool_name": "write_file"
@@ -641,14 +641,14 @@
       "call-5": {
         "arguments": {},
         "fingerprint": "0aed526352aead301a432f827b886c4fdccbff48d0a58efdf8f22e5c0eb0562c",
-        "finished_at": "2026-12-06T04:15:03.138763+00:00",
+        "finished_at": "2026-12-06T04:19:24.905591+00:00",
         "result": {
           "argv": [
             "npm",
             "test",
             "--"
           ],
-          "duration_seconds": 0.24757862463593483,
+          "duration_seconds": 0.2479552081786096,
           "evidence": {
             "argv": [
               "npm",
@@ -663,11 +663,11 @@
           "ok": true,
           "returncode": 0,
           "stderr": "",
-          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.396125ms)\n✔ 密码错误时登录失败 (0.24675ms)\n✔ 到期前仍然有效 (0.338708ms)\n✔ 到期时刻视为已过期 (0.057125ms)\n✔ 到期后立即失效 (0.055ms)\n✔ 会话在过期时刻之后立即失效 (0.391708ms)\n✔ 会话在过期时刻之前仍然有效 (0.061542ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 107.695416\n",
+          "stdout": "\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.387042ms)\n✔ 密码错误时登录失败 (0.215333ms)\n✔ 到期前仍然有效 (0.354875ms)\n✔ 到期时刻视为已过期 (0.059167ms)\n✔ 到期后立即失效 (0.049375ms)\n✔ 会话在过期时刻之后立即失效 (0.337791ms)\n✔ 会话在过期时刻之前仍然有效 (0.0555ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 109.805542\n",
           "timed_out": false,
           "truncated": false
         },
-        "started_at": "2026-12-06T04:15:02.887090+00:00",
+        "started_at": "2026-12-06T04:19:24.653201+00:00",
         "status": "succeeded",
         "tool_call_id": "call-5",
         "tool_name": "run_test"
@@ -677,7 +677,7 @@
           "path": "src/auth/session-policy.ts"
         },
         "fingerprint": "ee322a0ce89943aac0eb601f278abb00e2dac7503e89da2b1e00e0ee84fd6f7c",
-        "finished_at": "2026-12-06T04:15:03.176273+00:00",
+        "finished_at": "2026-12-06T04:19:24.942718+00:00",
         "result": {
           "argv": [
             "git",
@@ -685,7 +685,7 @@
             "--",
             "src/auth/session-policy.ts"
           ],
-          "duration_seconds": 0.02030850015580654,
+          "duration_seconds": 0.020583292003721,
           "evidence": {
             "kind": "git_diff",
             "path": "src/auth/session-policy.ts",
@@ -698,13 +698,13 @@
           "timed_out": false,
           "truncated": false
         },
-        "started_at": "2026-12-06T04:15:03.151619+00:00",
+        "started_at": "2026-12-06T04:19:24.918092+00:00",
         "status": "succeeded",
         "tool_call_id": "call-6",
         "tool_name": "git_diff"
       }
     },
-    "updated_at": "2026-12-06T04:15:03.185356+00:00",
+    "updated_at": "2026-12-06T04:19:24.952016+00:00",
     "user_request": {
       "actual_errors": [
         "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
@@ -720,7 +720,7 @@
       ],
       "instruction": "修复 session-policy.ts 中会话过期只比较日期的问题，运行 npm test 并写修复摘要。",
       "logs": [
-        "$ npm test --\nexit_code=1\n\n--- stdout ---\n\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.378791ms)\n✔ 密码错误时登录失败 (0.225541ms)\n✔ 到期前仍然有效 (1.037375ms)\n✖ 到期时刻视为已过期 (0.81325ms)\n✖ 到期后立即失效 (0.136542ms)\n✖ 会话在过期时刻之后立即失效 (1.976292ms)\n✔ 会话在过期时刻之前仍然有效 (0.093667ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 114.909542\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.81325ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.136542ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.976292ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n--- stderr ---\n\n"
+        "$ npm test --\nexit_code=1\n\n--- stdout ---\n\n> bug-fix-demo@1.0.0 test\n> node --import tsx --test \"tests/**/*.test.ts\"\n\n✔ 登录成功后返回会话令牌 (0.393542ms)\n✔ 密码错误时登录失败 (0.230708ms)\n✔ 到期前仍然有效 (1.312667ms)\n✖ 到期时刻视为已过期 (0.796167ms)\n✖ 到期后立即失效 (0.142375ms)\n✖ 会话在过期时刻之后立即失效 (1.991333ms)\n✔ 会话在过期时刻之前仍然有效 (0.087167ms)\nℹ tests 7\nℹ suites 0\nℹ pass 4\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 116.102125\n\n✖ failing tests:\n\ntest at tests/session-boundary.test.ts:1:335\n✖ 到期时刻视为已过期 (0.796167ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-boundary.test.ts:1:500\n✖ 到期后立即失效 (0.142375ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at tests/session-policy.test.ts:1:128\n✖ 会话在过期时刻之后立即失效 (1.991333ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n--- stderr ---\n\n"
       ],
       "metadata": {},
       "reproduction_steps": [
@@ -729,7 +729,7 @@
       ],
       "write_policy": "approval"
     },
-    "workspace": "/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace",
+    "workspace": "/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace",
     "workspace_version": "9b92efc8e74c40becc4e6ec807763698099708c8c2448b8d51e3516c339c77af"
   },
   "step": 6

@@ -6,13 +6,13 @@ exit_code=1
 > bug-fix-demo@1.0.0 test
 > node --import tsx --test "tests/**/*.test.ts"
 
-✔ 登录成功后返回会话令牌 (0.378791ms)
-✔ 密码错误时登录失败 (0.225541ms)
-✔ 到期前仍然有效 (1.037375ms)
-✖ 到期时刻视为已过期 (0.81325ms)
-✖ 到期后立即失效 (0.136542ms)
-✖ 会话在过期时刻之后立即失效 (1.976292ms)
-✔ 会话在过期时刻之前仍然有效 (0.093667ms)
+✔ 登录成功后返回会话令牌 (0.393542ms)
+✔ 密码错误时登录失败 (0.230708ms)
+✔ 到期前仍然有效 (1.312667ms)
+✖ 到期时刻视为已过期 (0.796167ms)
+✖ 到期后立即失效 (0.142375ms)
+✖ 会话在过期时刻之后立即失效 (1.991333ms)
+✔ 会话在过期时刻之前仍然有效 (0.087167ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 4
@@ -20,17 +20,17 @@ exit_code=1
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 114.909542
+ℹ duration_ms 116.102125
 
 ✖ failing tests:
 
 test at tests/session-boundary.test.ts:1:335
-✖ 到期时刻视为已过期 (0.81325ms)
+✖ 到期时刻视为已过期 (0.796167ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   
   false !== true
   
-      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:15:10)
+      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:15:10)
       at Test.runInAsyncScope (node:async_hooks:228:14)
       at Test.run (node:internal/test_runner/test:1118:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
@@ -46,12 +46,12 @@ test at tests/session-boundary.test.ts:1:335
   }
 
 test at tests/session-boundary.test.ts:1:500
-✖ 到期后立即失效 (0.136542ms)
+✖ 到期后立即失效 (0.142375ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   
   false !== true
   
-      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-boundary.test.ts:20:10)
+      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-boundary.test.ts:20:10)
       at Test.runInAsyncScope (node:async_hooks:228:14)
       at Test.run (node:internal/test_runner/test:1118:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
@@ -67,12 +67,12 @@ test at tests/session-boundary.test.ts:1:500
   }
 
 test at tests/session-policy.test.ts:1:128
-✖ 会话在过期时刻之后立即失效 (1.976292ms)
+✖ 会话在过期时刻之后立即失效 (1.991333ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
   
   false !== true
   
-      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-xpxal5a9/workspace/tests/session-policy.test.ts:10:10)
+      at TestContext.<anonymous> (/private/var/folders/02/j2xwt_hx69l2y8llx_4zfsj80000gp/T/guarded-evidence-46ws9y5x/workspace/tests/session-policy.test.ts:10:10)
       at Test.runInAsyncScope (node:async_hooks:228:14)
       at Test.run (node:internal/test_runner/test:1118:25)
       at Test.start (node:internal/test_runner/test:1015:17)

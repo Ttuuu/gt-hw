@@ -15,6 +15,8 @@
 - Complete run: `artifacts/generated-evidence/run-record.md`
 - Audit: `artifacts/generated-evidence/audit-record.md`
 - Recovery: `artifacts/generated-evidence/recovery-record.md`
+- Guard probe: `artifacts/generated-evidence/guard-probe-record.md`
+- Guard probe audit: `artifacts/generated-evidence/guard-probe/audit.jsonl`
 - Script: `scripts/generate_project3_evidence.py`
 
 The script really executed baseline `npm test --`, the Harness tool loop, approvals, resume,

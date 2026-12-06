@@ -6,6 +6,8 @@
 - `generated-evidence/run-record.md`: complete execution record.
 - `generated-evidence/audit-record.md` and `audit-record.jsonl`: append-only audit.
 - `generated-evidence/recovery-record.md`: approval pause/resume record.
+- `generated-evidence/guard-probe-record.md`: denied out-of-scope write proof.
+- `generated-evidence/guard-probe/`: audit for the denied write.
 - `generated-evidence/pauses.json` and `approvals.json`: actual approval events.
 - `generated-evidence/run/`: state, checkpoints and audit.
 

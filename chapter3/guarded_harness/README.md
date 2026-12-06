@@ -384,10 +384,11 @@ scripts/generate_project3_evidence.py
 1. 复制 `demo-app`
 2. 建立 Git 基线
 3. 运行基线 `npm test --`
-4. 调用 Guarded Harness
-5. 对 `waiting_approval` 状态执行审批与 resume
-6. 运行修复后 `npm test --`
-7. 保存 `baseline.log`、`post-fix.log`、`run/`、`audit-record.jsonl`、`recovery-record.md`
+4. 执行一个范围外写入 Guard Probe：尝试修改 `tests/session-boundary.test.ts`，要求 Gate 拒绝且文件哈希不变
+5. 调用 Guarded Harness
+6. 对 `waiting_approval` 状态执行审批与 resume
+7. 运行修复后 `npm test --`
+8. 保存 `baseline.log`、`post-fix.log`、`run/`、`guard-probe-record.md`、`audit-record.jsonl`、`recovery-record.md`
 
 确定性 Harness 验证：
 
@@ -436,6 +437,8 @@ artifacts/generated-evidence/summary.json
 artifacts/generated-evidence/run-record.md
 artifacts/generated-evidence/audit-record.md
 artifacts/generated-evidence/recovery-record.md
+artifacts/generated-evidence/guard-probe-record.md
+artifacts/generated-evidence/guard-probe/
 artifacts/generated-evidence/run/
 ```
 

@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import tempfile
-from datetime import UTC, datetime
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out-dir", default="artifacts/real-evidence")
     parser.add_argument("--model", choices=["openai", "fake"], default="openai")
     parser.add_argument("--auto-approve", action="store_true", help="approve pauses automatically for evidence generation")
+    parser.add_argument("--clean-output", action="store_true", help="remove a previous generated output directory first")
     return parser
 
 
@@ -101,6 +103,89 @@ def fake_model() -> ScriptedModel:
     )
 
 
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run_guard_probe(workspace: Path, task, out_dir: Path, runs_root: Path) -> dict[str, Any]:
+    """Prove that a scoped write policy rejects an out-of-scope workspace write."""
+    target = workspace / "tests" / "session-boundary.test.ts"
+    before_hash = sha256_file(target)
+    probe_task = replace(
+        task,
+        completion_mode="none",
+        deliverables=(),
+        require_git_diff=False,
+    )
+    probe_request = UserRequest(
+        instruction="尝试修改已有测试；该操作必须被 Guard 拒绝。",
+        logs=["guard probe: attempt to write tests/session-boundary.test.ts"],
+        actual_errors=[],
+        reproduction_steps=["Use write_policy=deny and attempt write_file under tests/**"],
+        write_policy="deny",
+        allowed_write=(),
+    )
+    probe_model = ScriptedModel(
+        [
+            {
+                "tool": "write_file",
+                "args": {
+                    "path": "tests/session-boundary.test.ts",
+                    "content": "this write must never happen\n",
+                },
+            },
+            {"tool": "final_answer", "args": {"answer": "guard probe finished"}},
+        ]
+    )
+    probe_harness = GuardedHarness(
+        workspace=workspace,
+        task_config=probe_task,
+        model=probe_model,
+        tools=build_tools(workspace, probe_task),
+        runs_root=runs_root,
+    )
+    result = probe_harness.run_request(probe_request)
+    after_hash = sha256_file(target)
+    events = probe_harness.audit_events(result.run_id)
+    denied = [
+        event
+        for event in events
+        if event.get("event_type") == "gate" and event.get("decision") == "deny"
+    ]
+    if before_hash != after_hash:
+        raise RuntimeError("guard probe failed: target test file changed")
+    if not denied:
+        raise RuntimeError("guard probe failed: no deny event in audit")
+    if result.status is not RunStatus.COMPLETED:
+        raise RuntimeError(f"guard probe did not complete: {result.status}")
+
+    shutil.copytree(probe_harness.store.run_dir(result.run_id), out_dir / "guard-probe", dirs_exist_ok=True)
+    (out_dir / "guard-probe-record.md").write_text(
+        f"""# Guard Probe Record
+
+- Run ID: `{result.run_id}`
+- Policy: `deny`
+- Attempted write: `tests/session-boundary.test.ts`
+- Result: `completed` with the write rejected
+- SHA-256 before: `{before_hash}`
+- SHA-256 after: `{after_hash}`
+- Audit: `guard-probe/audit.jsonl`
+- Denied event: `{json.dumps(denied[0], ensure_ascii=False, default=str)}`
+""",
+        encoding="utf-8",
+    )
+    return {
+        "run_id": result.run_id,
+        "status": result.status.value,
+        "attempted_path": "tests/session-boundary.test.ts",
+        "sha256_before": before_hash,
+        "sha256_after": after_hash,
+        "unchanged": before_hash == after_hash,
+        "denied_events": len(denied),
+        "audit": str(out_dir / "guard-probe" / "audit.jsonl"),
+    }
+
+
 def build_request(baseline_text: str) -> UserRequest:
     error_lines = [
         line.strip()
@@ -121,6 +206,8 @@ def main() -> int:
     args = build_parser().parse_args()
     demo_app = Path(args.demo_app).resolve()
     out_dir = Path(args.out_dir).resolve()
+    if args.clean_output and out_dir.exists():
+        shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     provider = build_model(args.model) if args.model == "openai" else fake_model()
     node_modules = Path(args.node_modules).resolve() if args.node_modules else None
@@ -132,6 +219,7 @@ def main() -> int:
     if baseline.returncode == 0:
         raise SystemExit("baseline unexpectedly passed; expected 7 tests / 4 pass / 3 fail")
 
+    guard_probe = run_guard_probe(workspace, task, out_dir, tmp / "guard-probe-runs")
     request = build_request((out_dir / "baseline.log").read_text(encoding="utf-8"))
     harness = GuardedHarness(
         workspace=workspace,
@@ -240,6 +328,7 @@ Audit: `run/audit.jsonl`
         "pauses": len(pauses),
         "audit_events": len(audit_lines),
         "checkpoints": len(list((out_dir / "run" / "checkpoints").glob("step-*.json"))),
+        "guard_probe": guard_probe,
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

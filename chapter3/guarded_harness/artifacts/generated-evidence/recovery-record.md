@@ -1,8 +1,8 @@
 # Checkpoint Recovery Record
 
-- Run ID: `run-9fcb987f83aa`
+- Run ID: `run-d415b8f1bfea`
 - Paused status: `waiting_approval`
-- Approval ID: `appr-23329930aa71`
+- Approval ID: `appr-53647d9ec6e5`
 - Final status: `completed`
 - Checkpoints: `step-0000.json`, `step-0001.json`, `step-0002.json`, `step-0003.json`, `step-0004.json`, `step-0005.json`, `step-0006.json`, `step-0007.json`, `step-0008.json`
 
