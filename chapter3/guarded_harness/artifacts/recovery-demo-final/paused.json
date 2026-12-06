@@ -1,0 +1,9 @@
+{
+  "run_id": "run-8625fd1130ce",
+  "status": "waiting_approval",
+  "stop_reason": null,
+  "output": null,
+  "approval_id": "appr-df195d5d029d",
+  "message": "waiting for approval",
+  "state_path": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/recovery-demo-final/runs/run-8625fd1130ce/state.json"
+}

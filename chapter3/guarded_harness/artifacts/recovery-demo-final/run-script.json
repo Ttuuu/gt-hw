@@ -1,0 +1,5 @@
+[
+  {"tool":"read_file","args":{"path":"src/auth.py"}},
+  {"tool":"write_file","args":{"path":"artifacts/login-flow.md","content":"# Login Flow\n\nThe login flow validates the session expiry timestamp in `src/auth.py`.\n"}},
+  {"tool":"final_answer","args":{"answer":"Login flow documented after approval."}}
+]

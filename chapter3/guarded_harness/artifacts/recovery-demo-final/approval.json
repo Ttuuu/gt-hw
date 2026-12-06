@@ -1,0 +1,20 @@
+{
+  "actor": "trainer-1",
+  "approval_id": "appr-df195d5d029d",
+  "args_hash": "011fa16b14ea46360d36193201a8cb83704420fde5820a57211deb16ff70feff",
+  "arguments": {
+    "content": "# Login Flow\n\nThe login flow validates the session expiry timestamp in `src/auth.py`.\n",
+    "path": "artifacts/login-flow.md"
+  },
+  "created_at": "2026-12-04T11:09:47.866498+00:00",
+  "expires_at": "2026-12-05T11:09:47.866498+00:00",
+  "fingerprint": "8b3775f2785d3952fe3e156ff69f2aca93a7e0da96cc805291a00bf792700e80",
+  "reason": null,
+  "run_id": "run-8625fd1130ce",
+  "status": "approved",
+  "step": 2,
+  "tool_call_id": "call-2",
+  "tool_name": "write_file",
+  "workspace_version": "87050d7be0de4eed36c06338bbb5d36cbd36eb77d4850d0d3e5026716fc62423",
+  "decided_at": "2026-12-04T11:09:48.316624+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "eval_root": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final",
+  "tasks": [
+    {
+      "task": "understand",
+      "run": {
+        "run_id": "run-00db32f34666",
+        "status": "completed",
+        "stop_reason": null,
+        "output": "Login flow documented.",
+        "approval_id": null,
+        "message": null,
+        "state_path": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/runs/run-00db32f34666/state.json"
+      },
+      "workspace": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/workspaces/understand",
+      "audit_path": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/runs/run-00db32f34666/audit.jsonl"
+    },
+    {
+      "task": "fix_tests",
+      "run": {
+        "run_id": "run-f19a03ddcefd",
+        "status": "completed",
+        "stop_reason": null,
+        "output": "Tests pass and the fix is documented.",
+        "approval_id": null,
+        "message": null,
+        "state_path": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/runs/run-f19a03ddcefd/state.json"
+      },
+      "workspace": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/workspaces/fix_tests",
+      "audit_path": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/eval-final/runs/run-f19a03ddcefd/audit.jsonl"
+    }
+  ]
+}

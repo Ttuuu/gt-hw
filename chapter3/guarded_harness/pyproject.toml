@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guarded-harness"
+version = "0.1.0"
+description = "A recoverable guarded coding harness built on top of smolagents ToolCallingAgent"
+requires-python = ">=3.10"
+dependencies = [
+  "smolagents",
+  "jsonschema>=4.20",
+  "openai>=1.58.1",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+guarded-harness = "guarded_harness.cli:main"
+
+[tool.uv.sources]
+smolagents = { path = "../smolagents", editable = true }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

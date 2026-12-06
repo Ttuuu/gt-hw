@@ -1,0 +1,165 @@
+[
+  {
+    "event_type": "run_started",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 1,
+    "task_name": "understand",
+    "timestamp": "2026-12-04T11:09:47.852571+00:00",
+    "workspace": "/Users/chenfeng/gitmanage/geektime/gk hw/chapter3/guarded_harness/artifacts/recovery-demo-final/workspace"
+  },
+  {
+    "actor": "policy",
+    "decision": "allow",
+    "event_type": "gate",
+    "rule": "allow",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 2,
+    "step": 1,
+    "timestamp": "2026-12-04T11:09:47.861213+00:00",
+    "tool": "read_file",
+    "tool_call_id": "call-1"
+  },
+  {
+    "actor": "policy",
+    "approval_id": null,
+    "event_type": "execution_started",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 3,
+    "step": 1,
+    "timestamp": "2026-12-04T11:09:47.861859+00:00",
+    "tool": "read_file",
+    "tool_call_id": "call-1"
+  },
+  {
+    "duration_ms": 0,
+    "event_type": "execution",
+    "evidence": {
+      "kind": "source_ref",
+      "path": "src/auth.py",
+      "sha256": "f66be3d9c9d6c58d8ebca581c51c55f7c5d16f5ba9bcaad18474688a975dcec3"
+    },
+    "result_code": "ok",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 4,
+    "step": 1,
+    "timestamp": "2026-12-04T11:09:47.862911+00:00",
+    "tool": "read_file",
+    "tool_call_id": "call-1"
+  },
+  {
+    "actor": "policy",
+    "approval_id": "appr-df195d5d029d",
+    "args_hash": "011fa16b14ea46360d36193201a8cb83704420fde5820a57211deb16ff70feff",
+    "event_type": "approval_requested",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 5,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:47.866772+00:00",
+    "tool": "write_file",
+    "tool_call_id": "call-2"
+  },
+  {
+    "actor": "policy",
+    "approval_id": "appr-df195d5d029d",
+    "decision": "require_approval",
+    "event_type": "gate",
+    "rule": "approval_required",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 6,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:47.866890+00:00",
+    "tool": "write_file",
+    "tool_call_id": "call-2"
+  },
+  {
+    "approval_ids": [
+      "appr-df195d5d029d"
+    ],
+    "event_type": "run_paused",
+    "reason": "WAITING_APPROVAL",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 7,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:47.868631+00:00"
+  },
+  {
+    "actor": "trainer-1",
+    "approval_id": "appr-df195d5d029d",
+    "decision": "approve",
+    "event_type": "approval",
+    "reason": null,
+    "run_id": "run-8625fd1130ce",
+    "sequence": 8,
+    "timestamp": "2026-12-04T11:09:48.318952+00:00",
+    "tool_call_id": "call-2"
+  },
+  {
+    "event_type": "checkpoint_loaded",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 9,
+    "step": 1,
+    "timestamp": "2026-12-04T11:09:48.717289+00:00"
+  },
+  {
+    "actor": "policy",
+    "decision": "allow",
+    "event_type": "gate",
+    "rule": "allow",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 10,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:48.725014+00:00",
+    "tool": "write_file",
+    "tool_call_id": "call-2"
+  },
+  {
+    "actor": "policy",
+    "approval_id": "appr-df195d5d029d",
+    "event_type": "execution_started",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 11,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:48.726103+00:00",
+    "tool": "write_file",
+    "tool_call_id": "call-2"
+  },
+  {
+    "duration_ms": 2,
+    "event_type": "execution",
+    "evidence": {
+      "after_sha256": "51c6b0f9b69e2d656a9006a1cee5b9ae6fce93161374320d93618010216fe697",
+      "kind": "write",
+      "path": "artifacts/login-flow.md"
+    },
+    "result_code": "ok",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 12,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:48.728895+00:00",
+    "tool": "write_file",
+    "tool_call_id": "call-2"
+  },
+  {
+    "event_type": "run_resumed",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 13,
+    "timestamp": "2026-12-04T11:09:48.730524+00:00"
+  },
+  {
+    "event_type": "completion_check",
+    "missing": [],
+    "ok": true,
+    "run_id": "run-8625fd1130ce",
+    "sequence": 14,
+    "step": 2,
+    "timestamp": "2026-12-04T11:09:48.737698+00:00",
+    "tool_call_id": "call-1"
+  },
+  {
+    "event_type": "run_completed",
+    "output": "Login flow documented after approval.",
+    "run_id": "run-8625fd1130ce",
+    "sequence": 15,
+    "timestamp": "2026-12-04T11:09:48.741068+00:00"
+  }
+]

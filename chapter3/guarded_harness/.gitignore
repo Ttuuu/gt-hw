@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+runs/
+.env
+.uv-cache/
+
+*.egg-info/
+artifacts/eval-latest/
+artifacts/eval-final/runs/
+artifacts/eval-final/workspaces/
+artifacts/recovery-demo-*/runs/
+artifacts/recovery-demo-*/workspace/
+artifacts/guarded-runs/
+artifacts/recovery-demo-20261204/

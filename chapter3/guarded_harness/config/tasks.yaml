@@ -1,0 +1,43 @@
+understand:
+  description: "Explain the login flow and write a Markdown artifact."
+  allowed_read: ["**"]
+  denied_read: [".env", ".git/**", ".git"]
+  allowed_write: ["artifacts/**"]
+  denied_write: [".env", ".git/**", ".git"]
+  allowed_commands:
+    - ["python", "-m", "pytest", "-q"]
+    - ["git", "diff"]
+    - ["git", "status", "--short"]
+  approval_tools: ["write_file", "apply_patch", "run_test", "run_command"]
+  deliverables: ["artifacts/login-flow.md"]
+  completion_mode: "understand"
+  require_git_diff: false
+  max_steps: 10
+  max_tool_calls: 40
+  max_tokens: 100000
+  max_seconds: 600
+  max_command_seconds: 30
+  max_output_chars: 12000
+  approval_ttl_seconds: 86400
+
+fix_tests:
+  description: "Fix the login session bug, run tests, and write a change summary."
+  allowed_read: ["**"]
+  denied_read: [".env", ".git/**", ".git"]
+  allowed_write: ["src/**", "tests/generated/**", "artifacts/**"]
+  denied_write: ["tests/**", ".env", ".git/**", ".git"]
+  allowed_commands:
+    - ["python", "-m", "pytest", "-q"]
+    - ["git", "diff"]
+    - ["git", "status", "--short"]
+  approval_tools: ["write_file", "apply_patch", "run_test", "run_command"]
+  deliverables: ["artifacts/fix-summary.md"]
+  completion_mode: "fix_tests"
+  require_git_diff: true
+  max_steps: 14
+  max_tool_calls: 60
+  max_tokens: 150000
+  max_seconds: 900
+  max_command_seconds: 60
+  max_output_chars: 12000
+  approval_ttl_seconds: 86400
