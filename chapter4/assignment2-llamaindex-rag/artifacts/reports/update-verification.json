@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-10T14:48:15.166513+00:00",
+  "question": "登录会话的有效期是多少分钟？",
+  "minutes": 20,
+  "changes": [
+    {
+      "file": "app/session.py",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "docs/faq.md",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "docs/payment-session.md",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "docs/session-rules.md",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "docs/testing-guide.md",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "history/2026-10-06-logout-request.md",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "tables/session-matrix.csv",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "web/release-notes-2.4.0.html",
+      "from": "30",
+      "to": "20"
+    },
+    {
+      "file": "pdf/PRD-login-2.5.0.pdf",
+      "replacement": "PRD-login-2.5.0.updated.md",
+      "from": "30",
+      "to": "20"
+    }
+  ],
+  "old_ttl_node_count": 9,
+  "old_ttl_nodes_removed": 9,
+  "new_node_count": 33,
+  "manifest_nodes": 33,
+  "hits": [
+    {
+      "node_id": "0b19fba4d00372cb0c5e5cd3",
+      "file_path": "docs/session-rules.md",
+      "heading": "登录会话有效期规则 > 有效期长度",
+      "doc_type": "doc",
+      "score": 0.016162909836065574,
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 20 分钟。\n- 计时方式：从签发时刻开始计算，20 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "rank": 1
+    },
+    {
+      "node_id": "0d67219e51fc5c5c06ecbe4f",
+      "file_path": "docs/payment-session.md",
+      "heading": "支付会话规则 > 与登录会话的区别",
+      "doc_type": "doc",
+      "score": 0.016129032258064516,
+      "text": "## 与登录会话的区别\n\n- 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "rank": 2
+    },
+    {
+      "node_id": "2d5ee8c961654e709c6ec3da",
+      "file_path": "app/session.py",
+      "heading": "(正文)",
+      "doc_type": "code",
+      "score": 0.015552884615384614,
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS\n",
+      "rank": 3
+    },
+    {
+      "node_id": "1621a95d7fa62bf3d263de0e",
+      "file_path": "app/config.py",
+      "heading": "(正文)",
+      "doc_type": "code",
+      "score": 0.01553113553113553,
+      "text": "\"\"\"项目配置。\n\n注意：这里的 SESSION_TTL_MINUTES 是运维覆盖用的，默认值为空。\n真正的默认有效期常量在 app/session.py。\n\"\"\"\n\nimport os\n\n# 允许运维通过环境变量覆盖登录会话有效期（分钟）。\nSESSION_TTL_MINUTES = os.environ.get(\"SESSION_TTL_MINUTES\", \"\")\n",
+      "rank": 4
+    },
+    {
+      "node_id": "6f26749e5de976de3e032675",
+      "file_path": "tables/session-matrix.csv",
+      "heading": "(正文)",
+      "doc_type": "table",
+      "score": 0.01552409339294585,
+      "text": "服务是login_demo；会话类型是登录会话；有效期是20 分钟；可续期是是；到期边界处理是恰好到期视为无效；负责人是认证组。\n服务是pay_gateway；会话类型是支付会话；有效期是5 分钟；可续期是否；到期边界处理是到期即置为超时；负责人是支付组。\n服务是login_demo；会话类型是匿名浏览会话；有效期是120 分钟；可续期是是；到期边界处理是到期后重新签发；负责人是认证组。\n服务是login_demo；会话类型是记住我令牌；有效期是30 天；可续期是是；到期边界处理是到期需重新登录；负责人是认证组。",
+      "rank": 5
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "node_id": "0b19fba4d00372cb0c5e5cd3",
+      "file_path": "docs/session-rules.md",
+      "heading": "登录会话有效期规则 > 有效期长度",
+      "text": "## 有效期长度\n\n- 管理后台的登录会话有效期为 20 分钟。\n- 计时方式：从签发时刻开始计算，20 分钟后到期。\n- 空闲会话不自动续期，必须由用户请求触发刷新。",
+      "score": 0.016162909836065574
+    },
+    {
+      "id": "E2",
+      "node_id": "0d67219e51fc5c5c06ecbe4f",
+      "file_path": "docs/payment-session.md",
+      "heading": "支付会话规则 > 与登录会话的区别",
+      "text": "## 与登录会话的区别\n\n- 登录会话 20 分钟、可续期；支付会话 5 分钟、不可续期。\n- 两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。",
+      "score": 0.016129032258064516
+    },
+    {
+      "id": "E3",
+      "node_id": "2d5ee8c961654e709c6ec3da",
+      "file_path": "app/session.py",
+      "heading": "(正文)",
+      "text": "\"\"\"登录会话的判定实现。\n\n本模块只负责\"令牌是否仍然有效\"的判断，不负责签发和存储。\n\"\"\"\n\nSESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒\n\n\ndef is_session_valid(now, expires_at):\n    \"\"\"判断会话在 now 时刻是否有效。\n\n    参数都是 Unix 时间戳（秒）。\n    到期时刻本身视为已过期。\n    \"\"\"\n    return now < expires_at\n\n\ndef refresh_expiry(now):\n    \"\"\"返回续期后的新到期时间。\"\"\"\n    return now + SESSION_TTL_SECONDS",
+      "score": 0.015552884615384614
+    },
+    {
+      "id": "E4",
+      "node_id": "1621a95d7fa62bf3d263de0e",
+      "file_path": "app/config.py",
+      "heading": "(正文)",
+      "text": "\"\"\"项目配置。\n\n注意：这里的 SESSION_TTL_MINUTES 是运维覆盖用的，默认值为空。\n真正的默认有效期常量在 app/session.py。\n\"\"\"\n\nimport os\n\n# 允许运维通过环境变量覆盖登录会话有效期（分钟）。\nSESSION_TTL_MINUTES = os.environ.get(\"SESSION_TTL_MINUTES\", \"\")",
+      "score": 0.01553113553113553
+    },
+    {
+      "id": "E5",
+      "node_id": "6f26749e5de976de3e032675",
+      "file_path": "tables/session-matrix.csv",
+      "heading": "(正文)",
+      "text": "服务是login_demo；会话类型是登录会话；有效期是20 分钟；可续期是是；到期边界处理是恰好到期视为无效；负责人是认证组。\n服务是pay_gateway；会话类型是支付会话；有效期是5 分钟；可续期是否；到期边界处理是到期即置为超时；负责人是支付组。\n服务是login_demo；会话类型是匿名浏览会话；有效期是120 分钟；可续期是是；到期边界处理是到期后重新签发；负责人是认证组。\n服务是login_demo；会话类型是记住我令牌；有效期是30 天；可续期是是；到期边界处理是到期需重新登录；负责人是认证组。",
+      "score": 0.01552409339294585
+    }
+  ],
+  "answer": {
+    "status": "ANSWERED",
+    "answer": "登录会话的有效期是20分钟。具体规则如下：\n\n1. 管理后台的登录会话有效期为20分钟 [E1]\n2. 计时方式是从签发时刻开始计算，20分钟后到期 [E1]\n3. 代码中SESSION_TTL_SECONDS常量也明确设置为20分钟（20*60秒）[E3]\n4. 会话矩阵表也确认login_demo服务的登录会话有效期是20分钟 [E5]\n\n注意：空闲会话不会自动续期，必须由用户请求触发刷新 [E1]。",
+    "citation_check": {
+      "status": "VALID_CITATIONS",
+      "citation_ids": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "invalid_ids": [],
+      "semantic_support": "NOT_CHECKED"
+    },
+    "model": "deepseek-ai/DeepSeek-V3",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 938,
+      "total_tokens": 1052,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 938
+    }
+  },
+  "old_pdf_retired": true,
+  "limitations": [
+    "旧 TTL 节点退出已做结构校验，未验证全部业务语义。",
+    "引用编号合法只表示编号属于本轮证据。"
+  ]
+}

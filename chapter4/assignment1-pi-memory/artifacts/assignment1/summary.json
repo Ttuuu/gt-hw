@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-10T12:52:44.545Z",
+  "workspace": "artifacts/assignment1/workspace/login_demo",
+  "initial_test_path": "tests/test_session.py",
+  "updated_test_path": "tests/auth/test_session.py",
+  "initial_command": "python -m unittest tests.test_session -v",
+  "updated_command": "python -m unittest tests.auth.test_session -v",
+  "delete_approval_id": "5a78027c-0826-47a4-9aea-39d5874921c5",
+  "project_id": "login-demo-32b75a9200bb",
+  "memory_files": [
+    "memory/okf/projects/login-demo-32b75a9200bb/concepts/tests/session-test-entry.md",
+    "memory/okf/projects/login-demo-32b75a9200bb/index.md",
+    "memory/okf/projects/login-demo-32b75a9200bb/log.md"
+  ],
+  "checks": {
+    "write_returned_path": true,
+    "write_without_approval": true,
+    "new_process_read": true,
+    "update_visible": true,
+    "delete_requires_approval": true,
+    "delete_enforced": true,
+    "test_exit_code": 0,
+    "source_provenance_recorded": true
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+artifacts/model-cache/
+artifacts/storage-v1/
+artifacts/storage-v2/
+artifacts/corpus-v2/
+screenshots/微信图片_*.png
+.env

@@ -1,0 +1,12 @@
+node_modules
+dist/
+coverage/
+.DS_Store
+runtime.db
+artifacts/manual-*/
+.manual-demo/
+memory/okf/projects/
+data/platform.db
+artifacts/assignment1/config/
+artifacts/assignment1/workspace/
+artifacts/assignment1/runtime.db*

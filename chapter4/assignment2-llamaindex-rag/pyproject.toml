@@ -1,0 +1,31 @@
+[project]
+name = "assignment2-llamaindex-rag"
+version = "0.1.0"
+description = "作业二：基于 LlamaIndex 的向量、BM25 与 RRF 混合检索 RAG"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "beautifulsoup4==4.13.4",
+  "jieba==0.42.1",
+  "llama-index-core==0.14.25",
+  "lxml==5.3.2",
+  "openai>=1.40.0",
+  "pypdf==6.19.0",
+  "rank-bm25==0.2.2",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
