@@ -15,5 +15,3 @@ artifacts/run/*.raw.jsonl
 artifacts/run/*.raw.stderr.log
 !artifacts/raw/.gitkeep
 !artifacts/raw/sample-session.jsonl
-!artifacts/raw/sample-exec-stream.jsonl
-!artifacts/raw/sample-session.stderr.log

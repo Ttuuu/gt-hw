@@ -28,21 +28,21 @@ codex-trace validate <trace.json>
     "model": "model-name",
     "startedAt": "UTC ISO-8601",
     "endedAt": "UTC ISO-8601",
-    "durationMs": 9000
+    "durationMs": 165000
   },
   "summary": {
-    "turnCount": 1,
-    "callCount": 14,
-    "modelCallCount": 9,
-    "toolCallCount": 4,
-    "errorCount": 1
+    "turnCount": 2,
+    "callCount": 28,
+    "modelCallCount": 11,
+    "toolCallCount": 15,
+    "errorCount": 0
   },
   "turns": [
     {
       "id": "turn-id",
       "ordinal": 1,
       "startedAt": "UTC ISO-8601",
-      "durationMs": 9000,
+      "durationMs": 34000,
       "calls": []
     }
   ],

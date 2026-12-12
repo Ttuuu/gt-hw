@@ -44,12 +44,17 @@ OK: frontend/public/data/sample-trace.json
 
 真实样例结果：
 
-- Turn：1；
-- 调用：14；
-- 模型调用：9；
-- 工具调用：4；
-- 失败调用：1；
-- 对话墙钟时长：9.0 秒。
+- Turn：2；
+- 调用：28；
+- 模型调用：11；
+- 工具调用：15；
+- 失败调用：0；
+- 对话墙钟时长：2 分 45 秒。
+
+示例数据安全检查：
+
+- 扫描 `artifacts/raw/sample-session.jsonl`、`artifacts/run/summary.json` 和 `frontend/public/data/sample-trace.json`；
+- 本机绝对家目录、`sk-...`、Bearer Token、赋值型 API Key/Token/Password、私有临时路径的命中数均为 `0`。
 
 ## 前端单元测试
 
@@ -108,9 +113,9 @@ dist/assets/index-OiWQnd6Y.js   273.23 kB
 通过 Codex 内置浏览器打开 `http://127.0.0.1:4173/`，确认：
 
 - 页面显示模型 `newapi-2/deepseek-v4.1-flash`；
-- 总时长 `9.0 秒`；
-- 1 个 Turn；
-- 14 次调用；
-- 1 次失败；
-- 失败命令显示退出码 1 和真实失败输出；
-- 文件变更与回归测试调用按时间顺序展示。
+- 总时长 `2 分 45 秒`；
+- 2 个 Turn；
+- 28 次调用；
+- 0 次失败；
+- 调用详情展示 command、输出、父调用和 UTC 时间；
+- 模型推理、Shell 与模型回答按真实时间顺序展示。
