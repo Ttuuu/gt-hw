@@ -1,0 +1,26 @@
+[project]
+name = "codex-trace-viewer"
+version = "0.1.0"
+description = "Parse Codex session JSONL into a normalized trajectory model."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+codex-trace = "codex_trace.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4.0",
+  "pytest-cov>=6.2.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codex_trace"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

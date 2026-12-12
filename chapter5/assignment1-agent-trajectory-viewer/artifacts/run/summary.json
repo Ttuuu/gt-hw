@@ -1,0 +1,15 @@
+{
+  "runner": "codex exec --json",
+  "threadId": "01a269c1-3627-77e3-8c3b-f1977b0f30b8",
+  "exitCode": 0,
+  "startedAt": "2026-12-12T10:16:39Z",
+  "endedAt": "2026-12-12T10:16:54Z",
+  "wallClockDurationMs": 14448,
+  "rawJsonl": "raw/sample-session.jsonl",
+  "execStreamJsonl": "raw/sample-exec-stream.jsonl",
+  "stderr": "raw/sample-session.stderr.log",
+  "rawTransform": "仅保留 session_meta 基础字段及 task/item 事件，已脱敏家目录和临时路径",
+  "rawSha256": "013da42a5541ca3cce19941fcbc3cdff68dd62e2d61527fac0d5ffd686ee5528",
+  "rawBytes": 13532,
+  "stderrBytes": 39
+}
