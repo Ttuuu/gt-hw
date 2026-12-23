@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: gateway
+    metrics_path: /metrics/
+    bearer_token_file: /tmp/gateway-token
+    static_configs:
+      - targets: ["gateway:4000"]
+        labels:
+          service: gateway
+
+  - job_name: agent
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["agent:8080"]
+        labels:
+          service: agent
+
+  - job_name: prometheus
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: prometheus
